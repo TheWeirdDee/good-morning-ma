@@ -19,6 +19,13 @@ const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toL
 /** People say UK and USA. The source says United Kingdom, GB and US. */
 const shortNames: Record<string, string> = { uk: "gb", usa: "us", uae: "ae", england: "gb", scotland: "gb", wales: "gb" };
 
+/** Whole words only: "us" is the United States, not part of "Austria". "Oyo State" also finds "Oyo". */
+function isIn(region: string, part: string | undefined): boolean {
+  const name = plain(part ?? "");
+  if (!name) return false;
+  return name === region || name === shortNames[region] || (region.length > 2 && ` ${name} `.includes(` ${region} `)) || (name.length > 2 && ` ${region} `.includes(` ${name} `));
+}
+
 /** "London, UK" is a town and where it is. */
 export function splitQuery(query: string): { town: string; region: string } {
   const [town = "", ...rest] = query.split(",");
@@ -27,13 +34,14 @@ export function splitQuery(query: string): { town: string; region: string } {
 
 /**
  * One place when only one fits, or when the first is a real city and at least
- * ten times bigger than any other with the same name. Otherwise a pick list.
+ * ten times bigger than any other with the same name. Otherwise a pick list,
+ * and always one when no town is in the region asked for.
  */
 export function choosePlace(query: string, results: NonNullable<z.infer<typeof answer>["results"]>): Found {
   const { town, region } = splitQuery(query);
   // Airports and stations share a city's name. Towns are PPL codes.
   const towns = results.filter((r) => !r.feature_code || r.feature_code.startsWith("PPL"));
-  const near = towns.filter((r) => [r.admin1, r.country, r.country_code].some((part) => part && (plain(part).includes(region) || plain(part) === shortNames[region])));
+  const near = towns.filter((r) => [r.admin1, r.country, r.country_code].some((part) => isIn(region, part)));
   const usable = (region && near.length ? near : towns).flatMap((r) => r.timezone && isTimezone(r.timezone)
     ? [{ population: r.population ?? 0, place: { name: r.name, admin1: r.admin1 ?? "", country: r.country ?? "", lat: r.latitude, lon: r.longitude, timezone: r.timezone } satisfies Place }]
     : []);
@@ -41,6 +49,7 @@ export function choosePlace(query: string, results: NonNullable<z.infer<typeof a
   if (!first) return { kind: "none" };
   const exact = plain(first.place.name) === plain(town);
   const biggest = Math.max(0, ...rest.map((r) => r.population));
+  if (region && !near.length) return { kind: "several", places: usable.slice(0, 5).map((r) => r.place) };
   if (!rest.length || (exact && first.population >= 50_000 && first.population >= biggest * 10)) return { kind: "one", place: first.place };
   return { kind: "several", places: usable.slice(0, 5).map((r) => r.place) };
 }

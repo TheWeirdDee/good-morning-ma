@@ -140,6 +140,13 @@ describe("choosing the city", () => {
     expect(choosePlace("London, UK", all)).toMatchObject({ kind: "one", place: { country: "United Kingdom" } });
     expect(choosePlace("London", all)).toMatchObject({ kind: "several", places: [{ country: "Canada" }, { country: "United Kingdom" }] });
   });
+  it("never answers with a town outside the region asked for", () => {
+    const at = (name: string, admin1: string, country: string, country_code: string, population: number) => ({ name, latitude: population, longitude: 0, timezone: "Europe/London", admin1, country, country_code, feature_code: "PPL", population });
+    expect(choosePlace("London, Nigeria", [at("London", "England", "United Kingdom", "GB", 8_900_000)]).kind).toBe("several");
+    const vienna = [at("Vienna", "State of Vienna", "Austria", "AT", 1_700_000), at("Vienna", "Virginia", "United States", "US", 16_000)];
+    for (const region of ["US", "USA", "United States", "Virginia"]) expect(choosePlace(`Vienna, ${region}`, vienna), region).toMatchObject({ kind: "one", place: { admin1: "Virginia" } });
+    for (const region of ["Oyo", "Oyo State", "Nigeria", "NG", "Oyo, Nigeria"]) expect(choosePlace(`Ibadan, ${region}`, [at("Ibadan", "Oyo State", "Nigeria", "NG", 3_649_000)]).kind, region).toBe("one");
+  });
   it("says none", () => { expect(choosePlace("Xyz", []).kind).toBe("none"); });
 });
 
