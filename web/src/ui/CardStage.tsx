@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { styleIds, type StyleId } from "../../../card/spec.js";
 import { copy } from "../../../content/copy.js";
 import { call, type CardView } from "../api.js";
@@ -41,6 +41,9 @@ export function CardStage({ id, token = null, mode, onRemake }: { id: string; to
   const [choosing, setChoosing] = useState(mode === "visitor");
   const [wanted, setWanted] = useState<StyleId | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+
+  const made = result?.ok && result.data.status !== "making" && result.data.painted !== null;
+  useEffect(() => { if (made) window.dispatchEvent(new Event("card-made")); }, [made]);
 
   if (!result) return <Waiting />;
   if (!result.ok) {

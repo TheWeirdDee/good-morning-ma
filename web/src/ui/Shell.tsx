@@ -24,7 +24,8 @@ export function Shell({ children, path }: { children: ReactNode; path: string })
   const [mood, setMood] = useState<Mood>("full");
   const [white, setWhite] = useState(false);
   const still = useStill();
-  const site = useLoad<Site>("/api/site").result;
+  const { result: site, reload } = useLoad<Site>("/api/site");
+  useEffect(() => { window.addEventListener("card-made", reload); return () => { window.removeEventListener("card-made", reload); }; }, [reload]);
 
   useEffect(() => {
     if (mood !== "call") { setWhite(false); return; }
