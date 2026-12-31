@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { compress } from "hono/compress";
 import { secureHeaders } from "hono/secure-headers";
@@ -16,6 +16,8 @@ import { sleepDrift } from "./drift.js";
 
 /** Pages only the owner may open. The sample replies and /send have their own rules. */
 const ownerPage = (path: string) => /^\/(today|people|history)(\/|$)/.test(path) || (/^\/reply(\/|$)/.test(path) && !/^\/reply\/sample\/[ab]\/?$/.test(path));
+
+const hostOf = (origin: string) => { try { return new URL(origin).host; } catch { return null; } };
 
 /** `webRoot` is the built client, relative to the working directory. */
 export function createApp(webRoot: string, store: Store): Hono {
@@ -42,7 +44,7 @@ export function createApp(webRoot: string, store: Store): Hono {
   app.use(async (c, next) => {
     // A form on another site can't act with the owner's cookie.
     const origin = c.req.header("origin");
-    if (c.req.method !== "GET" && c.req.method !== "HEAD" && c.req.path.startsWith("/api/") && origin && new URL(origin).host !== c.req.header("host")) {
+    if (c.req.method !== "GET" && c.req.method !== "HEAD" && c.req.path.startsWith("/api/") && origin && hostOf(origin) !== c.req.header("host")) {
       return c.json({ error: "origin" }, 403);
     }
     return next();
@@ -61,11 +63,15 @@ export function createApp(webRoot: string, store: Store): Hono {
 
   app.use(async (c, next) => (c.req.method === "GET" && ownerPage(c.req.path) && !isOwner(c) ? c.redirect("/unlock") : next()));
   app.use("/assets/*", async (c, next) => { await next(); if (c.res.ok) c.header("cache-control", "public, max-age=31536000, immutable"); });
-  app.use("/*", serveStatic({ root: webRoot }));
-  app.get("*", async (c) => {
+  // Every page is the same document with the site's address filled in, the home page included.
+  const page = async (c: Context) => {
     c.header("cache-control", "no-cache");
     return c.html((await readFile(`${webRoot}/index.html`, "utf8")).replaceAll("%PUBLIC_URL%", config.publicUrl));
-  });
+  };
+  app.get("/", page);
+  app.get("/index.html", page);
+  app.use("/*", serveStatic({ root: webRoot }));
+  app.get("*", page);
   app.onError((error, c) => {
     console.error(c.req.method, c.req.path.replace(/\/[\w-]{16,}/g, "/…"), error.message);
     return c.json({ error: "down" }, 500);
