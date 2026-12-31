@@ -48,6 +48,8 @@ export function findAmounts(transcript: string): ReplyResult["amounts"] {
     const big = scale ? scales[scale] : undefined;
     const spelled = /\b(hundred|thousand)\b/.test(digits);
     if (!currency && !big && !spelled) return [];
+    // "A thousand times" and "one in a million" are blessings, not money.
+    if (!currency && (/^(a|one)$/.test(digits.trim()) || /^a\s/.test(digits))) return [];
     const base = readNumber(digits);
     if (base === null) return [];
     return [{ value: (base * (big ?? 1)).toLocaleString("en-GB"), currency: currency ?? "", sentence }];

@@ -1,20 +1,25 @@
 import { copy } from "../../content/copy.js";
-import { askPhrases, callMe, concerns } from "../../content/lexicon.js";
+import { askPhrases, callMe, concerns, gladWords, greetingWords, harmless, urgent } from "../../content/lexicon.js";
 import type { ReplyResult } from "../db/schema.js";
 import type { Day } from "../time.js";
 import { findAmounts } from "./amounts.js";
 import { findDates } from "./dates.js";
-import { find, has, plain, sentences } from "./text.js";
+import { find, has, plain, sentences, without } from "./text.js";
 
 /** The reason to call her, or null. */
 export function findConcern(transcript: string): string | null {
+  const heard = without(transcript, harmless);
   for (const concern of concerns) {
-    if (concern.words.some((word) => has(transcript, word))) {
+    if (concern.words.some((word) => has(heard, word))) {
       return concern.thing ? copy.call.mentioned(concern.thing) : copy.call.notWell;
     }
   }
-  return callMe.some((phrase) => has(transcript, phrase)) ? copy.call.askedToCall : null;
+  if (callMe.some((phrase) => has(heard, phrase))) return copy.call.askedToCall;
+  return urgent.some((word) => has(heard, word)) ? copy.call.urgent : null;
 }
+
+/** She said something glad, beyond "good morning". */
+const isGlad = (transcript: string) => gladWords.some((word) => has(without(transcript, greetingWords), word));
 
 export function findAsks(transcript: string): ReplyResult["asks"] {
   return sentences(transcript).flatMap((sentence) => {
@@ -29,7 +34,8 @@ export interface Heard { transcript: string; confidence: number; listenMs: numbe
 
 /**
  * Code decides, in this order: a worry is Call, a poor recording is Unsure,
- * anything she asked for is Asked, and the rest is Well. The words are English,
+ * anything she asked for is Asked, and something glad is Well. The rest is Unsure:
+ * silence from a word list is no proof that she is fine. The words are English,
  * so any other language is Unsure and the sender listens for themselves.
  */
 export function decide(heard: Heard, noteDay: Day, language: "en" | "yo" | "ha" | "sw"): ReplyResult {
@@ -42,5 +48,5 @@ export function decide(heard: Heard, noteDay: Day, language: "en" | "yo" | "ha" 
   if (!plain(transcript).trim() || confidence < 0.6) return { ...found, reason: null, verdict: "unsure" };
   // "I am happy today" isn't a request, so today alone doesn't count as a date to act on.
   const asked = found.asks.length > 0 || found.amounts.length > 0 || found.dates.some((d) => d.iso !== noteDay.iso);
-  return { ...found, reason: null, verdict: asked ? "asked" : "well" };
+  return { ...found, reason: null, verdict: asked ? "asked" : isGlad(transcript) ? "well" : "unsure" };
 }

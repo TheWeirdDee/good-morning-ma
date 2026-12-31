@@ -33,7 +33,7 @@ function HouseResult({ result, audio, actions }: Pick<Props, "result" | "audio" 
       {verdict === "unsure" ? null : <Gold>{verdict === "well" ? copy.reply.well.headline : copy.reply.asked.headline}</Gold>}
       <Panel className={verdict === "unsure" ? "" : "wide"}>
         <div className="stack-gap">
-          {verdict === "unsure" ? <p className="big centre" role="status">{copy.reply.unsure}</p> : null}
+          {verdict === "unsure" ? <p className="big centre" role="status">{result.transcript && result.confidence >= 0.6 ? copy.reply.unsureMeaning : copy.reply.unsure}</p> : null}
           {verdict === "asked" ? groups(result).map((group) => (
             <section key={group.title}><h2 className="panel-title">{group.title}</h2>
               <ul className="found">{group.items.map((item, i) => <li key={i}><strong>{item.text}</strong>{copy.reply.asked.from(item.sentence)}</li>)}</ul>

@@ -13,12 +13,12 @@ const table: readonly (readonly [string, "well" | "asked" | "call" | "unsure", s
   ["Thank you my dear. I saw it. Very beautiful.", "well", null],
   ["We went to church and the choir sang so well.", "well", null],
   ["Happy new year to you and all your friends.", "well", null],
-  ["I ate rice and I slept like a baby.", "well", null],
+  ["I ate rice and I slept like a baby.", "unsure", null],
   ["You are welcome my love. Greet everybody.", "well", null],
   ["That weekly prayer was sweet.", "well", null],
-  ["The flowers are painted red.", "well", null],
-  ["Your card had two birds in it.", "well", null],
-  ["I will call you later.", "well", null],
+  ["The flowers are painted red.", "unsure", null],
+  ["Your card had two birds in it.", "unsure", null],
+  ["Good morning. I will call you later.", "unsure", null],
   // Asked
   ["Good morning, my dear. Please send me the 20,000 naira I asked for before Friday.", "asked", null],
   ["When are you coming home?", "asked", null],
@@ -59,7 +59,67 @@ const table: readonly (readonly [string, "well" | "asked" | "call" | "unsure", s
   ["   ", "unsure", null],
 ];
 
+/** Found by an outside reader: each one used to come back as Well or Asked. */
+const worries: readonly string[] = [
+  "I collapsed yesterday in the kitchen.",
+  "I could not breathe well last night, my chest was tight.",
+  "They admitted me since yesterday.",
+  "I am not fine my dear.",
+  "I'm not okay.",
+  "I'm not too well.",
+  "I am not very well today. God is in control.",
+  "I have been having fever since Sunday.",
+  "It is malaria again o. Thank you for the card.",
+  "I have been vomiting since morning.",
+  "My head is aching me seriously.",
+  "I have headache.",
+  "My leg is swollen, I cannot walk.",
+  "I slipped in the bathroom.",
+  "I fainted in church.",
+  "I am bleeding.",
+  "Your father had a stroke.",
+  "Body no dey do me well.",
+  "My body is not strong at all.",
+  "Your uncle has passed away.",
+  "Robbers came to the house.",
+  "There is no food in the house.",
+  "I don't want to live like this any more.",
+  "Please call.",
+  "Call your mother, it is urgent.",
+  "Give me a ring.",
+  "They want to operate on me next week.",
+  "The surgery is on Friday.",
+  "You should come for a scan with me.",
+  "Thank you for the beautiful card. God bless you. But I have not been feeling fine.",
+  "I didn't sleep at all.",
+  "They stole my phone.",
+  "I haven't eaten since yesterday.",
+  "We lost your uncle.",
+  "I'm scared to be in this house.",
+  "My blood pressure was one eighty over a hundred.",
+  "God bless you. I am managing, the leg is paining me small.",
+  "Nobody visits me again.",
+  "I'm feeling somehow.",
+  "It is very urgent.",
+];
+const calm: readonly string[] = [
+  "I am not sick, I am very well.",
+  "I have no pain at all, praise God.",
+  "May you never enter hospital in Jesus name. Amen.",
+  "I used the pressure cooker and the meat was nice.",
+  "Your cousin is now a doctor. We are so happy.",
+  "I fell asleep early. Thank you for the card.",
+  "You are not alone, God is with you. God bless you.",
+  "God bless you a thousand times.",
+  "You are one in a million. I love you.",
+  "May God bring you favour. Amen.",
+  "I cover you with the blood of Jesus. Amen.",
+  "The rain has come, thank God.",
+];
+
 describe("the verdict", () => {
+  it.each(worries)("is Call for: %s", (transcript) => { expect(hear(transcript).verdict).toBe("call"); });
+  it.each(calm)("is Well for: %s", (transcript) => { expect(hear(transcript).verdict).toBe("well"); });
   it.each(table)("%s", (transcript, verdict, reason) => {
     expect(hear(transcript)).toMatchObject({ verdict, reason });
   });

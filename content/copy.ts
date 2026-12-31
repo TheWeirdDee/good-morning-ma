@@ -237,11 +237,13 @@ export const copy = {
       from: (sentence: string) => `She said: "${sentence}"`,
     },
     unsure: "We couldn't hear this one clearly. Listen to it yourself.",
+    unsureMeaning: "We're not sure what she needs. Listen to it yourself.",
   },
 
   call: {
     headline: "Call her.",
     mentioned: (thing: string) => `She mentioned ${thing}.`,
+    urgent: "She said it's urgent.",
     askedToCall: "She asked you to call.",
     notWell: "She said she isn't feeling well.",
     button: (name: string) => `Call ${name}`,
