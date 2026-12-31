@@ -55,3 +55,11 @@ export function matchRoute(path: string): Match | null {
   }
   return null;
 }
+
+/** Moves to another page without a reload. */
+export function go(to: string): void {
+  window.history.pushState(null, "", to);
+  window.dispatchEvent(new Event("moved"));
+}
+
+export interface PageProps { params: Readonly<Record<string, string>> }
