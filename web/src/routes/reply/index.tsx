@@ -28,7 +28,7 @@ export function Reply({ params }: PageProps) {
     setBusy(true);
     const got = await call<CardView>(`/api/owner/people/${reply.person.id}/card?early=1`, { method: "POST" });
     setBusy(false);
-    if (got.ok) go(`/c/${got.data.id}`);
+    if (got.ok) go(`/send/${got.data.id}`);
     else setProblem(true);
   };
   const phone = reply.person?.phone ?? null;
