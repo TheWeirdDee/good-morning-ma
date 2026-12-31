@@ -12,8 +12,8 @@ export const place = z.object({
 });
 export type Place = z.infer<typeof place>;
 
-/** Letters, spaces, hyphens and apostrophes, in any script. */
-export const personName = z.string().trim().min(1).max(24).regex(/^[\p{L}\p{M}][\p{L}\p{M} '’-]*$/u);
+/** Letters, spaces, full stops, hyphens and apostrophes, in any script. */
+export const personName = z.string().trim().min(1).max(24).regex(/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u);
 const day = z.number().int().min(1).max(31);
 const month = z.number().int().min(1).max(12);
 const realDate = (d: { day: number; month: number }) => new Date(Date.UTC(2024, d.month - 1, d.day)).getUTCDate() === d.day;
