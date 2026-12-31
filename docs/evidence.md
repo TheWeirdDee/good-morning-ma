@@ -1,0 +1,54 @@
+# Evidence
+
+All of this ran on the live Sprite at https://good-morning-ma-cavon.sprites.app. Times are UTC. The same records, with everything since, are on [/proof](https://good-morning-ma-cavon.sprites.app/proof).
+
+## Morning runs
+
+| Fired | How | Exit | Cards | Message to the phone |
+| --- | --- | --- | --- | --- |
+| 31 Dec 2026, 18:04:57 | By hand, through `fly sprites automations run` | 0 | 1 | Pushover 200 in 184 ms |
+
+The schedule is `0 6 * * *`, Africa/Lagos. Scheduled runs are listed on `/proof` as they happen.
+
+Before the app existed, a test automation fired by itself at 16:36:01 and 16:37:01 on 31 December and exited 0 both times. The Sprite was suspended before and after the second one.
+
+## The judge path, five times
+
+A fresh browser with no cookies, from Lagos to the Sprite in Virginia, 31 December 2026. The clock starts when "Make her card" is pressed.
+
+| Width | City | Card playing | File ready to share |
+| --- | --- | --- | --- |
+| 375 px | Ibadan | 2.3 s | 10.8 s |
+| 1280 px | Nairobi | 2.9 s | 13.0 s |
+| 375 px | Lagos | 2.3 s | 9.8 s |
+| 1280 px | Accra | 2.4 s | 11.4 s |
+| 375 px | Ibadan | 2.2 s | 6.2 s |
+| Median | | **2.3 s** | **10.8 s** |
+
+## Two failures made on purpose
+
+**The weather source cut off.** On 31 December at 18:06:04, with `api.open-meteo.com` taken off the Sprite's allow list:
+
+- `curl: (6) Could not resolve host: api.open-meteo.com`
+- The card was still made. Its ribbon held one line, the date, and no weather.
+- The run is on `/proof` as weather, failed, with that same note. The rule was put back straight after.
+
+**A recording with no words in it.** At 18:06:28, nine seconds of made-up noise went through the reply page. Deepgram answered 200 in 382 ms with an empty transcript. The verdict was Unsure, which tells the sender to listen for themselves.
+
+## Connector round trips
+
+| Connector | Path | Result |
+| --- | --- | --- |
+| Gemini, `gemini-3.5-flash-lite` | `/v1beta/models/gemini-3.5-flash-lite:generateContent` | 200 in 561, 762, 1077 and 2443 ms |
+| Deepgram, an 11.3 s voice note | `/v1/listen` | 200 in 610 ms |
+| Pushover | `/1/messages.json` | 200 in 184 ms |
+
+Each connector only allows the paths the app uses. Deepgram's `/v1/speak` and Pushover's `/1/apps/limits.json` were tried from the Sprite and refused with 403.
+
+## What the Sprite can reach
+
+With [the rules](../scripts/egress-policy.json) on, the three fact hosts and the connector gateway answer. `example.com`, `registry.npmjs.org`, `github.com`, `api.deepgram.com` and `api.pushover.net` all fail with "Could not resolve host". The Sprite can read its rules but gets a 403 when it tries to change them.
+
+## Versions
+
+Sprites 2, Node 26.10.0, ffmpeg 8.0.1, Ubuntu 26.04. An iPhone on Safari 27 shared the MP4, the GIF and the PNG to WhatsApp, and the MP4 played in the chat.
