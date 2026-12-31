@@ -15,7 +15,7 @@ import { Send } from "./routes/send/index.js";
 import { Styles } from "./routes/styles/index.js";
 import { Today } from "./routes/today/index.js";
 import { Unlock } from "./routes/unlock/index.js";
-import { PillLink, Trouble } from "./ui/parts.js";
+import { Gold, PillLink, Trouble } from "./ui/parts.js";
 import { Shell } from "./ui/Shell.js";
 
 const pages: Record<RouteName, ComponentType<PageProps>> = {
@@ -57,7 +57,7 @@ export function App() {
   const Page = match ? pages[match.name] : null;
   return (
     <Shell path={path}>
-      {Page && match ? <Page key={place} params={match.params} /> : <Trouble action={<PillLink href="/">{copy.site.home}</PillLink>}>{copy.titles.missing}</Trouble>}
+      {Page && match ? <Page key={place} params={match.params} /> : <><Gold level={2}>{copy.site.name}</Gold><Trouble action={<PillLink href="/">{copy.site.home}</PillLink>}>{copy.titles.missing}</Trouble></>}
     </Shell>
   );
 }
