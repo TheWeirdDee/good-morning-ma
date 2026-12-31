@@ -77,7 +77,7 @@ describe("the greeting", () => {
     ["Too short.", "160"], ["You are my number 1 mother in the world.", "digit"], ["Visit www.example.com for a lovely day.", "link"],
     ["Have a lovely day my dear mother 🌹", "emoji"], ["Have a lovely day #blessed my mother", "hashtag"],
     ["Have a <b>lovely</b> day my dear mother.", "plain punctuation"], [`${"May your day be sweet. ".repeat(9)}`, "160"],
-    ["Good morning Mummy, I love you so much.", "twice"], ["Have a cosy day today, my dear mother.", "cosy"], ["Sending you so much love from all of us.", "us"], ["I hope the rain is gentle on you today.", "rain"],
+    ["Good morning Mummy, I love you so much.", "twice"], ["Happy new year, Mummy. I love you so much.", "twice"], ["Have a cosy day today, my dear mother.", "cosy"], ["Sending you so much love from all of us.", "us"], ["I hope the rain is gentle on you today.", "rain"],
   ])("rejects %s", (text, why) => { expect(rejectGreeting(text, [])).toContain(why); });
   it("rejects a repeat whatever its case and punctuation", () => {
     expect(rejectGreeting("May your day be sweet, Mummy!", ["may your day be sweet mummy"])).toContain("repeat");
@@ -133,6 +133,12 @@ describe("choosing the city", () => {
     expect(choosePlace("Ibadan", [row("Oyo", 300_000), row("Niger", 90_000)]).kind).toBe("several");
     expect(choosePlace("Ibadan", [row("Oyo"), row("Niger")]).kind).toBe("several");
     expect(choosePlace("Iba", [row("Oyo", 3_649_000), row("Niger")]).kind).toBe("several");
+  });
+  it("leaves out airports, and uses the part after a comma", () => {
+    const at = (country: string, country_code: string, feature_code: string, population: number) => ({ name: "London", latitude: population, longitude: 0, timezone: "Europe/London", country, country_code, feature_code, population });
+    const all = [at("Canada", "CA", "PPL", 400_000), at("United Kingdom", "GB", "PPLC", 8_900_000), at("United Kingdom", "GB", "AIRP", 0)];
+    expect(choosePlace("London, UK", all)).toMatchObject({ kind: "one", place: { country: "United Kingdom" } });
+    expect(choosePlace("London", all)).toMatchObject({ kind: "several", places: [{ country: "Canada" }, { country: "United Kingdom" }] });
   });
   it("says none", () => { expect(choosePlace("Xyz", []).kind).toBe("none"); });
 });
