@@ -46,3 +46,10 @@ export function isTimezone(value: string): boolean {
     return false;
   }
 }
+
+/** Whether a local clock reads within `minutes` of a time like 06:00. */
+export function isNear(timezone: string, time: string, minutes: number, now: Date = new Date()): boolean {
+  const minuteOf = (clock: string) => { const [h = 0, m = 0] = clock.split(":").map(Number); return h * 60 + m; };
+  const apart = Math.abs(minuteOf(localTime(timezone, now.toISOString())) - minuteOf(time));
+  return Math.min(apart, 1440 - apart) <= minutes;
+}

@@ -6,8 +6,10 @@ import { ping } from "../connectors/pushover.js";
 import { openStore } from "../db/index.js";
 import { fontFolder } from "../paths.js";
 import { sleepDrift } from "../drift.js";
+import { isNear } from "../time.js";
 
-const scheduled = process.argv.includes("--scheduled");
+// The same command fired by hand at another hour is recorded as a manual run.
+const scheduled = process.argv.includes("--scheduled") && isNear(config.senderTimezone, config.wakeTime, 15);
 const store = openStore(config.dataDir);
 
 // If the clock gap grew since the last request, the Sprite slept and this run woke it.
