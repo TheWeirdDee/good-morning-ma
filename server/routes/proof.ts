@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { Hono } from "hono";
 import { z } from "zod";
-import type { RunFact } from "../db/index.js";
+import { copy } from "../../content/copy.js";
+import { RUN_LIMIT_MS, type RunFact } from "../db/index.js";
 import type { Work } from "./context.js";
 
 const run = promisify(execFile);
@@ -31,7 +32,8 @@ export function proofRoutes({ store }: Work): Hono {
     const { rules, live } = await egress();
     return c.json({
       scheduled: store.runs.scheduled(14).map((r) => ({
-        startedAt: r.started_at, endedAt: r.ended_at, exitCode: r.exit_code, woke: r.woke === null ? null : r.woke === 1, cards: r.cards, note: r.note,
+        startedAt: r.started_at, endedAt: r.ended_at, exitCode: r.exit_code, woke: r.woke === null ? null : r.woke === 1, cards: r.cards,
+        note: r.note ?? (!r.ended_at && Date.now() - Date.parse(r.started_at) > RUN_LIMIT_MS ? copy.today.cutOff : null),
       })),
       facts: store.runs.lastFacts(30).map(show),
       failures: store.runs.failures(20).map(show),

@@ -33,6 +33,9 @@ const tables = `
   create table if not exists facts_kept (key text primary key, value text not null);
 `;
 
+/** The automation stops a run after five minutes. */
+export const RUN_LIMIT_MS = 6 * 60_000;
+
 export type Origin = "visitor" | "scheduled" | "manual";
 export type RunKind = Origin;
 
@@ -215,7 +218,8 @@ export function openStore(dataDir: string | null) {
       })();
     },
     scheduled: (limit: number) => z.array(runRow).parse(db.prepare("select * from runs where kind = 'scheduled' order by id desc limit ?").all(limit)),
-    lastDaily: () => runRow.optional().parse(db.prepare("select * from runs where kind = 'scheduled' and ended_at is not null order by id desc limit 1").get()) ?? null,
+    /** The last scheduled run that ended, or that was cut off before it could say so. */
+    lastDaily: () => runRow.optional().parse(db.prepare("select * from runs where kind = 'scheduled' and (ended_at is not null or started_at < ?) order by id desc limit 1").get(new Date(Date.now() - RUN_LIMIT_MS).toISOString())) ?? null,
     lastFacts: (limit: number) => z.array(runFactRow).parse(db.prepare(`select f.*, r.kind as run_kind from run_facts f join runs r on r.id = f.run_id
       where f.run_id in (select id from runs order by id desc limit ?) order by f.run_id desc, f.id`).all(limit)),
     failures: (limit: number) => z.array(runFactRow).parse(db.prepare("select f.*, r.kind as run_kind from run_facts f join runs r on r.id = f.run_id where f.status = 'failed' order by f.id desc limit ?").all(limit)),

@@ -36,7 +36,7 @@ export function Proof() {
         {scheduled.length === 0 ? <p className="centre">{facts.length === 0 ? text.empty : text.noScheduled}</p> : (
           <Table columns={text.scheduledColumns} rows={scheduled.map((run) => ({ key: run.startedAt, cells: [
             time(run.startedAt), run.woke === null ? text.woke.unknown : run.woke ? text.woke.yes : text.woke.no,
-            run.endedAt ? text.seconds(Math.round((Date.parse(run.endedAt) - Date.parse(run.startedAt)) / 100) / 10) : null, run.exitCode, run.cards] }))} />
+            run.endedAt ? text.seconds(Math.round((Date.parse(run.endedAt) - Date.parse(run.startedAt)) / 100) / 10) : null, run.exitCode, run.cards, run.note] }))} />
         )}
       </Panel>
       {facts.length > 0 ? facts_ : null}

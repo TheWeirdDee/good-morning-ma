@@ -45,6 +45,22 @@ describe("found by an outside reader", () => {
   it.each([["Africa/Lagos", "2027-01-01"], ["America/Chicago", "2027-01-01"], ["America/Los_Angeles", "2027-01-01"], ["America/New_York", "2027-01-01"], ["Asia/Tokyo", "2027-01-01"]])("at 06:00 in Lagos on New Year's Day, %s gets the card for %s", (zone, day) => {
     expect(morningOf(zone, new Date("2027-01-01T05:00:00Z")).iso).toBe(day);
   });
+  it("tells the owner about a morning run that was cut off, and makes a failed card for its own day", async () => {
+    store.recipients.save("p", { calledName: "Mummy", city: lagos, signOff: "x", club: null, flower: "rose", verseList: "kjv", speaks: "en", phone: null, born: null, birthdays: [] });
+    const cookie = ((await post("/api/owner/unlock", { key: "test-owner-key" })).headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+    const today = async () => await (await app.request("/api/owner/today", { headers: { cookie } })).json() as { failure: string | null };
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-31T05:00:00Z") });
+    try {
+      store.runs.start("scheduled", true);
+      expect((await today()).failure).toBeNull();
+      vi.setSystemTime(new Date("2026-12-31T19:00:00Z"));
+      expect((await today()).failure).toContain("cut off");
+      expect(await (await app.request("/api/proof")).text()).toContain("cut off");
+      store.cards.create({ id: "early", recipientId: "p", calledName: "Mummy", place: lagos, day: "2027-01-01", origin: "manual", runId: null, steps: {}, token: "t" });
+      store.cards.fail("early", "paint");
+      expect(await (await post("/api/owner/people/p/card", {}, { cookie })).json()).toMatchObject({ day: "2027-01-01", status: "making" });
+    } finally { vi.useRealTimers(); }
+  });
   it("counts one home's IPv6 addresses as one visitor", () => {
     expect(network("2a01:db8:1:1::1")).toBe(network("2a01:0db8:1:1:ffff::2"));
     expect(network("2a01:db8:1:1::1")).not.toBe(network("2a01:db8:1:2::1"));

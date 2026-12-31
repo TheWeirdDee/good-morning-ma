@@ -1,7 +1,8 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { makeFor, morningOf, newId, removeCard } from "../cards/make.js";
+import { isStuck, makeFor, morningOf, newId, removeCard } from "../cards/make.js";
 import { config } from "../config.js";
+import { copy } from "../../content/copy.js";
 import { recipientInput, type Recipient } from "../db/schema.js";
 import { findCity } from "../facts/geocode.js";
 import { SourceError } from "../net.js";
@@ -30,23 +31,30 @@ export function ownerRoutes({ store, later }: Work): Hono {
 
   app.use("*", async (c, next) => (isOwner(c) ? next() : c.json({ error: "locked_out" }, 401)));
 
+  /** The card /today shows for a person: tomorrow's once it is made, otherwise today's. */
+  const showing = ({ id, city: { timezone } }: Recipient) => store.cards.on(id, morningOf(timezone).iso) ?? store.cards.on(id, localDay(timezone).iso);
+
   app.get("/today", (c) => {
     const last = store.runs.lastDaily();
     const today = localDay(config.senderTimezone).iso;
     const failed = last && last.exit_code !== 0 && localDay(config.senderTimezone, new Date(last.started_at)).iso === today;
     return c.json({
       wakeTime: config.wakeTime,
-      failure: failed ? (last.note ?? "") : null,
+      failure: failed ? (last.note ?? (last.ended_at ? "" : copy.today.cutOff)) : null,
       people: store.recipients.all().map((person) => {
-        const { timezone } = person.city;
-        const card = store.cards.on(person.id, morningOf(timezone).iso) ?? store.cards.on(person.id, localDay(timezone).iso);
+        const card = showing(person);
         return { person, card: card ? viewCard(card) : null };
       }),
     });
   });
 
   const makeNow = (person: Recipient, early: boolean) => {
-    const day = plusDays(localDay(person.city.timezone), early ? 1 : 0);
+    const today = localDay(person.city.timezone);
+    const tomorrow = plusDays(today, 1);
+    // Making a failed card again makes that card, even when it was for tomorrow.
+    const shown = showing(person);
+    const again = shown !== null && shown.day === tomorrow.iso && (shown.status === "failed" || isStuck(shown));
+    const day = early || again ? tomorrow : today;
     const runId = store.runs.start("manual", null);
     later(makeFor(store, person, "manual", runId, day).then(
       () => { store.runs.end(runId, 0, 1, null); },
