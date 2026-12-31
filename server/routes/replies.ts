@@ -100,6 +100,7 @@ export function replyRoutes({ store, later }: Work): Hono {
       if (!kept || kept.recipientId !== null) return c.json({ error: "gone" }, 404);
       file = await keepAudio(new Uint8Array(await readFile(kept.file)), id);
       mime = kept.mime;
+      if (file) { await rm(kept.file, { force: true }); store.replies.remove(kept.id); }
     } else file = await keepAudio(new Uint8Array(await c.req.arrayBuffer()), id);
     if (!file) return c.json({ error: "too_long" }, 413);
     store.replies.create({ id, recipientId: person.id, file, mime, day: localDay(person.city.timezone).iso });

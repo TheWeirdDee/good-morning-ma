@@ -191,6 +191,11 @@ export function openStore(dataDir: string | null) {
       db.prepare("update replies set done = 1 where id = ?").run(id);
     },
     of: (recipientId: string) => db.prepare("select * from replies where recipient_id = ? order by created_at desc").all(recipientId).map(toReply),
+    remove(id: string) {
+      db.prepare("delete from replies where id = ?").run(id);
+    },
+    /** Notes shared from a phone that nobody was picked for. */
+    unclaimed: (before: string) => db.prepare("select * from replies where recipient_id is null and created_at < ?").all(before).map(toReply),
     failUnheard() {
       db.prepare("update replies set status = 'failed' where status = 'listening'").run();
     },
