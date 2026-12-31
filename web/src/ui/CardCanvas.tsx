@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { prepareCard, type PaintCard } from "../../../card/draw.js";
 import { CARD_HEIGHT, CARD_WIDTH, FPS, STILL_AT, type CardSpec } from "../../../card/spec.js";
 import { styles } from "../../../card/styles/index.js";
@@ -17,7 +17,10 @@ const inTurn = <T,>(work: () => T): Promise<T> => {
   return next;
 };
 
-export function CardCanvas({ spec, canvasRef }: { spec: CardSpec; canvasRef?: RefObject<HTMLCanvasElement | null> }) {
+export function CardCanvas({ spec: given, canvasRef }: { spec: CardSpec; canvasRef?: RefObject<HTMLCanvasElement | null> }) {
+  // Every poll brings the same card as a new object. Only a change in what it says may restart the loop.
+  const said = JSON.stringify(given);
+  const spec = useMemo(() => JSON.parse(said) as CardSpec, [said]);
   const own = useRef<HTMLCanvasElement>(null);
   const ref = canvasRef ?? own;
   const still = useStill();
