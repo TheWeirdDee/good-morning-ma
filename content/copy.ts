@@ -141,8 +141,6 @@ export const copy = {
       weatherLine
         ? `${weekday}'s card. ${weatherLine}. Tap to send it yourself.`
         : `${weekday}'s card. Tap to send it yourself.`,
-    weather: (city: string, degrees: number, words: string) =>
-      `${city}: ${degrees}° and ${words}`,
     urlTitle: "Open the card",
   },
 
