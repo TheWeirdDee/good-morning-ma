@@ -120,6 +120,8 @@ export function replyRoutes({ store, later }: Work): Hono {
   app.post("/replies/:id/again", (c) => {
     const reply = store.replies.get(c.req.param("id"));
     if (!reply) return c.json({ error: "gone" }, 404);
+    // A shared note nobody was picked for has no consent yet.
+    if (reply.recipientId === null) return c.json({ error: "consent" }, 400);
     if (reply.status === "failed") start(reply);
     return c.json({ ok: true });
   });
