@@ -40,7 +40,7 @@ export function Proof() {
         )}
       </Panel>
       {facts.length > 0 ? facts_ : null}
-      {calls.length > 0 ? <Panel className="wide" title={text.calls}><Table columns={text.callColumns} rows={calls.map((c, i) => ({ key: `${c.at}-${i}`, cells: [c.connector, c.path, c.status, c.ms] }))} /></Panel> : null}
+      {calls.length > 0 ? <Panel className="wide" title={text.calls}><Table columns={text.callColumns} rows={calls.map((c, i) => ({ key: `${c.at}-${i}`, cells: [time(c.at), c.connector, c.path, c.status, c.ms] }))} /></Panel> : null}
       <Panel className="wide" title={text.egress}>
         <ul className="data">{egress.map((rule, i) => <li key={i}>{`${rule.action ?? text.allow} ${rule.domain ?? rule.include ?? ""}`}</li>)}</ul>
         {egressLive ? null : <p>{text.egressFile}</p>}<p>{text.egressRest}</p><p>{text.where}</p>{commit ? <p className="data small">{text.commit(commit)}</p> : null}
