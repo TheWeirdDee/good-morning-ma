@@ -12,7 +12,7 @@ import { ownerRoutes } from "./routes/owner.js";
 import { proofRoutes } from "./routes/proof.js";
 import { replyRoutes, sampleRoutes, shareTarget } from "./routes/replies.js";
 import { isOwner } from "./session.js";
-import { sleepDrift } from "./time.js";
+import { sleepDrift } from "./drift.js";
 
 /** Pages only the owner may open. The sample replies and /send have their own rules. */
 const ownerPage = (path: string) => /^\/(today|people|history)(\/|$)/.test(path) || (/^\/reply(\/|$)/.test(path) && !/^\/reply\/sample\/[ab]\/?$/.test(path));

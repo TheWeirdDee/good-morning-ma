@@ -5,7 +5,7 @@ import { config } from "../config.js";
 import { ping } from "../connectors/pushover.js";
 import { openStore } from "../db/index.js";
 import { fontFolder } from "../paths.js";
-import { sleepDrift } from "../time.js";
+import { sleepDrift } from "../drift.js";
 
 const scheduled = process.argv.includes("--scheduled");
 const store = openStore(config.dataDir);
