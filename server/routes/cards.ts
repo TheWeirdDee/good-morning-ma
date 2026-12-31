@@ -9,7 +9,7 @@ import { personName, place, type Place } from "../db/schema.js";
 import { findCity } from "../facts/geocode.js";
 import { sendFile } from "../files.js";
 import { SourceError } from "../net.js";
-import { visitorOf } from "../session.js";
+import { isOwner, visitorOf } from "../session.js";
 import { localDay } from "../time.js";
 import { mayOpen, viewCard, type Work } from "./context.js";
 
@@ -31,19 +31,20 @@ export function cardRoutes({ store, later }: Work): Hono {
     if (!store.limits.take(`city:${visitor}`, 60, HOUR)) return c.json({ error: "limit" }, 429);
 
     let home: Place;
-    let cityMs = 0;
-    if (body.data.place) home = body.data.place;
-    else {
-      try {
-        const found = await findCity(body.data.city);
-        cityMs = found.ms;
-        if (found.data.kind === "none") return c.json({ error: "city" }, 404);
-        if (found.data.kind === "several") return c.json({ pick: found.data.places });
-        home = found.data.place;
-      } catch (error) {
-        if (error instanceof SourceError) return c.json({ error: "down" }, 502);
-        throw error;
-      }
+    let cityMs: number;
+    try {
+      const found = await findCity(body.data.city);
+      cityMs = found.ms;
+      if (found.data.kind === "none") return c.json({ error: "city" }, 404);
+      // The browser may only point at one of these. Its own words for a place never reach a card.
+      const places = found.data.kind === "one" ? [found.data.place] : found.data.places;
+      const { place: asked } = body.data;
+      const chosen = asked ? places.find((p) => p.lat === asked.lat && p.lon === asked.lon) : found.data.kind === "one" ? places[0] : undefined;
+      if (!chosen) return c.json({ pick: places });
+      home = chosen;
+    } catch (error) {
+      if (error instanceof SourceError) return c.json({ error: "down" }, 502);
+      throw error;
     }
     if (!store.limits.take(`cards:${visitor}`, 6, HOUR) || !store.limits.take("cards:all", 300, 24 * HOUR)) return c.json({ error: "limit" }, 429);
 
@@ -70,11 +71,12 @@ export function cardRoutes({ store, later }: Work): Hono {
     const body = z.object({ style: z.enum(styleIds) }).safeParse(await c.req.json().catch(() => null));
     if (!body.success || !card.spec) return c.json({ error: "bad_request" }, 400);
     const { style } = body.data;
-    if (card.repaints >= 40) return c.json({ error: "limit" }, 429);
     if (card.spec.style !== style) {
+      const ready = existsSync(join(cardFolder(card.id), style, "card.gif"));
+      if (!ready && !isOwner(c) && !store.limits.take(`style:${visitorOf(c)}`, 60, HOUR)) return c.json({ error: "limit" }, 429);
       store.cards.restyle(card.id, { ...card.spec, style });
       // Same spec, same pixels: a style already painted for this card is still right.
-      if (existsSync(join(cardFolder(card.id), style, "card.gif"))) store.cards.made(card.id, style);
+      if (ready) store.cards.made(card.id, style);
       else later(paintCard(store, card.id));
     }
     const next = store.cards.get(card.id);
