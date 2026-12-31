@@ -24,6 +24,7 @@ run "set -e
   grep -v '^PUBLIC_URL=\|^DATA_DIR=' ~/.env > .env.new || true
   (umask 077; { cat .env.new; echo 'PUBLIC_URL=$url'; echo \"DATA_DIR=\$HOME/data\"; } > .env); rm .env.new; chmod 600 .env
   rm -rf ~/last; [ ! -d ~/app ] || mv ~/app ~/last; mv ~/next ~/app"
+policy scripts/egress-policy.json
 "$fly" sprites services register -o "$org" -s "$sprite" http --port 8080 --protocol http --stop-grace 10s \
   -- /bin/bash -lc 'cd ~/app && exec node dist/server/main.js'
 "$fly" sprites services restart -o "$org" -s "$sprite" http || true
