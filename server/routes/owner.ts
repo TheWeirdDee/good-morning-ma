@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { z } from "zod";
-import { makeFor, newId, removeCard } from "../cards/make.js";
+import { makeFor, morningOf, newId, removeCard } from "../cards/make.js";
 import { config } from "../config.js";
 import { recipientInput, type Recipient } from "../db/schema.js";
 import { findCity } from "../facts/geocode.js";
@@ -17,10 +17,10 @@ export function ownerRoutes({ store, later }: Work): Hono {
 
   app.post("/unlock", async (c) => {
     const key = `unlock:${visitorOf(c)}`;
-    if (store.limits.used(key) >= 5) return c.json({ error: "locked" }, 429);
     const body = z.object({ key: z.string().max(200) }).safeParse(await c.req.json().catch(() => null));
+    // Each try is taken before the key is compared, so tries sent together still count.
+    if (!store.limits.take(key, 5, LOCK_MS)) return c.json({ error: "locked" }, 429);
     if (!body.success || !config.ownerKey || !same(body.data.key.trim(), config.ownerKey)) {
-      store.limits.take(key, 5, LOCK_MS);
       return c.json({ error: "wrong" }, 401);
     }
     store.limits.clear(key);
@@ -38,7 +38,8 @@ export function ownerRoutes({ store, later }: Work): Hono {
       wakeTime: config.wakeTime,
       failure: failed ? (last.note ?? "") : null,
       people: store.recipients.all().map((person) => {
-        const card = store.cards.on(person.id, localDay(person.city.timezone).iso);
+        const { timezone } = person.city;
+        const card = store.cards.on(person.id, morningOf(timezone).iso) ?? store.cards.on(person.id, localDay(timezone).iso);
         return { person, card: card ? viewCard(card) : null };
       }),
     });

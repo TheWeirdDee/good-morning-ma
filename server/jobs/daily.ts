@@ -1,6 +1,7 @@
 // The morning run: node dist/server/jobs/daily.js [--scheduled]
+import { rm } from "node:fs/promises";
 import { registerFonts } from "../../card/node.js";
-import { makeFor, removeCard } from "../cards/make.js";
+import { makeFor, morningOf, removeCard } from "../cards/make.js";
 import { config } from "../config.js";
 import { ping } from "../connectors/pushover.js";
 import { openStore } from "../db/index.js";
@@ -25,7 +26,8 @@ let made = 0;
 const problems = new Set<string>();
 for (const person of store.recipients.all()) {
   try {
-    const card = await makeFor(store, person, scheduled ? "scheduled" : "manual", runId);
+    const card = await makeFor(store, person, scheduled ? "scheduled" : "manual", runId, morningOf(person.city.timezone));
+    if (card.status === "making" || card.status === "failed") throw new Error("another run is still making it");
     made++;
     const key = `pinged:${card.id}`;
     if (store.kept.get(key) || card.status !== "ready") continue;
@@ -45,6 +47,7 @@ for (const person of store.recipients.all()) {
 
 const dayAgo = new Date(Date.now() - 24 * 3_600_000).toISOString();
 for (const card of store.cards.oldVisitorCards(dayAgo)) await removeCard(store, card.id);
+for (const note of store.replies.unclaimed(dayAgo)) { await rm(note.file, { force: true }); store.replies.remove(note.id); }
 
 const exitCode = problems.size ? 1 : 0;
 store.runs.end(runId, exitCode, made, problems.size ? [...problems].join(" ") : null);
