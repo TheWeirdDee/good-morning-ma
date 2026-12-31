@@ -25,7 +25,7 @@ export function Proof() {
   const { result } = useLoad<ProofData>("/api/proof");
   if (!result) return <Waiting />;
   if (!result.ok) return <Trouble>{copy.home.errors.down}</Trouble>;
-  const { scheduled, facts, failures, calls, egress, commit } = result.data;
+  const { scheduled, facts, failures, calls, egress, egressLive, commit } = result.data;
   const facts_ = <Panel className="wide" title={text.runs}><Table columns={text.runColumns} rows={factRows(facts)} /></Panel>;
   return (
     <>
@@ -43,7 +43,7 @@ export function Proof() {
       {calls.length > 0 ? <Panel className="wide" title={text.calls}><Table columns={text.callColumns} rows={calls.map((c, i) => ({ key: `${c.at}-${i}`, cells: [c.connector, c.path, c.status, c.ms] }))} /></Panel> : null}
       <Panel className="wide" title={text.egress}>
         <ul className="data">{egress.map((rule, i) => <li key={i}>{`${rule.action ?? text.allow} ${rule.domain ?? rule.include ?? ""}`}</li>)}</ul>
-        <p>{text.egressRest}</p><p>{text.where}</p>{commit ? <p className="data small">{text.commit(commit)}</p> : null}
+        {egressLive ? null : <p>{text.egressFile}</p>}<p>{text.egressRest}</p><p>{text.where}</p>{commit ? <p className="data small">{text.commit(commit)}</p> : null}
       </Panel>
     </>
   );

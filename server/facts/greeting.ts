@@ -15,7 +15,7 @@ export const flatten = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{M
 /** Words nobody says to their mother, weather talk the ribbon already covers, and "us" on a card from one person. */
 const OFF_KEY = /(?<!\p{L})(cos(?:y|ily|ier)|coz(?:y|ily|ier)|snug|delightful|cherished|dearest|radiant|embrace|rain\w*|sunny|sunshine|cloud\w*|weather|breeze|us|we|our|ours)(?!\p{L})/iu;
 
-/** Null when all six checks pass, otherwise the one that didn't. */
+/** Null when all seven checks pass, otherwise the one that didn't. */
 export function rejectGreeting(text: string, last30: readonly string[]): string | null {
   const length = [...text].length;
   if (length < 20 || length > 160) return "not 20 to 160 characters";
