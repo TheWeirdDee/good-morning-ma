@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { rm } from "node:fs/promises";
-import { chooseHeadline, chooseOverlay } from "../../card/headline.js";
+import { chooseHeadline, chooseOverlay, isBirthday } from "../../card/headline.js";
 import { seeded, seedFrom } from "../../card/random.js";
 import { renderCard } from "../../card/render.js";
 import type { CardSpec, Fact, StyleId } from "../../card/spec.js";
@@ -12,7 +13,7 @@ import type { Place, Recipient } from "../db/schema.js";
 import { greetingFact, relationIn } from "../facts/greeting.js";
 import { resultFact } from "../facts/result.js";
 import { weatherFact } from "../facts/weather.js";
-import { localDay, type Day } from "../time.js";
+import { localDay, localTime, plusDays, type Day } from "../time.js";
 import { chooseStyle, chooseVerse, verseLists } from "./choose.js";
 
 export const newId = () => randomBytes(12).toString("base64url");
@@ -47,15 +48,25 @@ async function withBrush<T>(work: () => Promise<T>): Promise<T> {
   }
 }
 
-/** Paint what the card says now. A later style change wins over an earlier one. */
-export async function paintCard(store: Store, id: string): Promise<number> {
-  return withBrush(async () => {
-    const spec = store.cards.get(id)?.spec;
-    if (!spec) return 0;
+const underWay = new Map<string, Promise<number>>();
+
+/** Paint what the card says now. One paint per card at a time: style changes made meanwhile are picked up when it ends. */
+export function paintCard(store: Store, id: string): Promise<number> {
+  const running = underWay.get(id);
+  if (running) return running;
+  const work = withBrush(async () => {
     const start = performance.now();
-    await renderCard(spec, join(cardFolder(id), spec.style), (file) => { if (file === "card.gif") store.cards.made(id, spec.style); });
+    for (let spec = store.cards.get(id)?.spec; spec; ) {
+      const { style } = spec;
+      if (!existsSync(join(cardFolder(id), style, "card.gif"))) await renderCard(spec, join(cardFolder(id), style));
+      store.cards.made(id, style);
+      spec = store.cards.get(id)?.spec;
+      if (spec?.style === style) break;
+    }
     return Math.round(performance.now() - start);
-  });
+  }).finally(() => { underWay.delete(id); });
+  underWay.set(id, work);
+  return work;
 }
 
 export async function makeCard(store: Store, ask: CardAsk): Promise<Card> {
@@ -65,7 +76,7 @@ export async function makeCard(store: Store, ask: CardAsk): Promise<Card> {
   const born = recipient?.born ?? null;
   const headline = chooseHeadline(day, born);
 
-  const family = recipient?.birthdays.find((b) => b.day === day.day && b.month === day.month);
+  const family = recipient?.birthdays.find((b) => isBirthday(b, day));
   const plain = { fetchedAt: null, latencyMs: null, note: null } as const;
   const dateFact: Fact = { ...plain, kind: "date", status: "checked", line: day.long, source: "code", note: place.timezone };
   const birthdayFact: Fact = !recipient?.birthdays.length
@@ -103,13 +114,25 @@ export async function makeCard(store: Store, ask: CardAsk): Promise<Card> {
   return card;
 }
 
-/** Makes one person's card for a day, replacing a failed one. A finished one is kept. */
+/** The morning a card made now is for. Where it is already afternoon, that is tomorrow's. */
+export function morningOf(timezone: string, now: Date = new Date()): Day {
+  const today = localDay(timezone, now);
+  return Number(localTime(timezone, now.toISOString()).slice(0, 2)) >= 15 ? plusDays(today, 1) : today;
+}
+
+const STUCK_MS = 3 * 60_000;
+/** A card whose run was killed half way never finishes by itself. */
+export const isStuck = (card: Card, now = Date.now()) => card.status === "making" && now - Date.parse(card.createdAt) > STUCK_MS;
+
+/** Makes one person's card for a day, replacing a failed or abandoned one. A finished one is kept. */
 export async function makeFor(store: Store, recipient: Recipient, origin: Origin, runId: number, day: Day = localDay(recipient.city.timezone)): Promise<Card> {
   const existing = store.cards.on(recipient.id, day.iso);
-  if (existing && existing.status !== "failed") return existing;
-  if (existing) await removeCard(store, existing.id);
+  if (existing && existing.status !== "failed" && !isStuck(existing)) return existing;
+  // The old row goes and the new one comes before anything waits, so a caller always finds one.
+  if (existing) store.cards.remove(existing.id);
   const id = newId();
   store.cards.create({ id, recipientId: recipient.id, calledName: recipient.calledName, place: recipient.city, day: day.iso, origin, runId, steps: {}, token: randomBytes(24).toString("base64url") });
+  if (existing) await rm(cardFolder(existing.id), { recursive: true, force: true });
   const personNumber = store.recipients.all().findIndex((r) => r.id === recipient.id) + 1;
   try {
     return await makeCard(store, { id, calledName: recipient.calledName, place: recipient.city, origin, runId, recipient, day, style: null, personNumber });
