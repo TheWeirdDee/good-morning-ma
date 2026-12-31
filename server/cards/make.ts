@@ -74,12 +74,12 @@ export async function makeCard(store: Store, ask: CardAsk): Promise<Card> {
       ? { ...plain, kind: "birthday", status: "checked", line: copy.onCard.birthday(family.name), source: "code" }
       : { ...plain, kind: "birthday", status: "none", line: null, source: "code" };
 
-  const [{ fact: weather, weather: sky }, result] = await Promise.all([
+  const [{ fact: weather }, result] = await Promise.all([
     weatherFact(place, day.iso).then((got) => { store.cards.step(id, "weather", got.fact.latencyMs ?? 0); return got; }),
     resultFact(store, recipient?.club ?? null, day, place.timezone),
   ]);
   const { fact: greeting, text } = await greetingFact(
-    store, { calledName: ask.calledName, headline, weather: sky?.words ?? null, relation: relationIn(recipient?.signOff ?? null) },
+    store, { calledName: ask.calledName, headline, relation: relationIn(recipient?.signOff ?? null) },
     past.flatMap((c) => (c.spec ? [c.spec.greeting] : [])).slice(0, 30), random,
   );
   store.cards.step(id, "greeting", greeting.latencyMs ?? 0);

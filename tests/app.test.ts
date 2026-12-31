@@ -27,7 +27,7 @@ function outside(input: string | URL | Request, init?: RequestInit): Promise<Res
     return json({ timezone: "Africa/Lagos", current: { temperature_2m: 29, weather_code: 0 }, daily: { time: [localDay("Africa/Lagos").iso], weather_code: [0], temperature_2m_max: [31], precipitation_probability_max: [5] } });
   }
   if (url.endsWith("/list")) return json({ connections: ["gemini", "deepgram", "pushover"].map((provider) => ({ provider, gateway_base_url: `http://gateway/${provider}` })) });
-  if (url.includes("generateContent")) return json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ greeting: "I hope the sunshine finds you smiling this morning." }) }] } }] });
+  if (url.includes("generateContent")) return json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ greeting: "I hope this card finds you smiling this morning." }) }] } }] });
   return Promise.reject(new TypeError("unexpected", { cause: { code: "ENOTFOUND" } }));
 }
 
@@ -60,7 +60,7 @@ describe("a visitor", () => {
     const id = String(await field(res, "id"));
     const card = await settled(id);
     expect(card.spec.ribbon).toEqual([localDay("Africa/Lagos").long, "Lagos today: 31° and sunny"]);
-    expect(card.spec.greeting).toBe("I hope the sunshine finds you smiling this morning.");
+    expect(card.spec.greeting).toBe("I hope this card finds you smiling this morning.");
     for (const [file, type] of [["card.mp4", "video/mp4"], ["card.gif", "image/gif"], ["card.png", "image/png"]] as const) {
       const got = await app.request(`/api/cards/${id}/${card.spec.style}/${file}`);
       expect(got.headers.get("content-type")).toBe(type);

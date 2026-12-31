@@ -77,6 +77,7 @@ describe("the greeting", () => {
     ["Too short.", "160"], ["You are my number 1 mother in the world.", "digit"], ["Visit www.example.com for a lovely day.", "link"],
     ["Have a lovely day my dear mother 🌹", "emoji"], ["Have a lovely day #blessed my mother", "hashtag"],
     ["Have a <b>lovely</b> day my dear mother.", "plain punctuation"], [`${"May your day be sweet. ".repeat(9)}`, "160"],
+    ["Have a cosy day today, my dear mother.", "cosy"], ["Sending you so much love from all of us.", "us"], ["I hope the rain is gentle on you today.", "rain"],
   ])("rejects %s", (text, why) => { expect(rejectGreeting(text, [])).toContain(why); });
   it("rejects a repeat whatever its case and punctuation", () => {
     expect(rejectGreeting("May your day be sweet, Mummy!", ["may your day be sweet mummy"])).toContain("repeat");
@@ -93,7 +94,7 @@ describe("the greeting", () => {
     ))));
     vi.stubGlobal("fetch", fetched);
     const store = openStore(null);
-    const { fact, text } = await greetingFact(store, { calledName: "Mummy", headline: "Good Morning", weather: null, relation: null }, [], seeded(1));
+    const { fact, text } = await greetingFact(store, { calledName: "Mummy", headline: "Good Morning", relation: null }, [], seeded(1));
     expect(greetings).toContain(text);
     expect(fact).toMatchObject({ status: "failed", source: "fixed list" });
     expect(store.calls.last(10)).toHaveLength(2);

@@ -24,7 +24,7 @@ Code decides and the model proposes. The model writes one or two sentences of gr
 | --- | --- | --- |
 | Pick the headline: birthday, New Year, new month, Sunday, new week | Code | [card/headline.ts](card/headline.ts) |
 | Fetch her weather, last night's result and family birthdays, and check each one | Code | [server/facts](server/facts) |
-| Write the greeting | Model, then five code checks. If it fails twice, a line from [a fixed list](content/greetings.ts) | [server/facts/greeting.ts](server/facts/greeting.ts) |
+| Write the greeting | Model, then six code checks. If it fails twice, a line from [a fixed list](content/greetings.ts) | [server/facts/greeting.ts](server/facts/greeting.ts) |
 | Pick a verse she hasn't had lately, and a style that isn't yesterday's | Code | [server/cards/choose.ts](server/cards/choose.ts) |
 | Draw the card as a four-second loop | Code, the same in the browser and on the Sprite | [card](card) |
 | Read her voice note and choose Well, Asked, Call or Unsure | Deepgram hears, code decides | [server/listen/verdict.ts](server/listen/verdict.ts) |

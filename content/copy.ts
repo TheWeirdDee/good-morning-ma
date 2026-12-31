@@ -83,7 +83,7 @@ export const copy = {
       status: { checked: "checked", failed: "failed", none: "none", off: "off" },
       weather: (words: string, time: string, ms: number) =>
         `Open-Meteo, ${words}, fetched ${time}, ${ms} ms`,
-      greeting: "Written by the model, passed 5 code checks",
+      greeting: "Written by the model, passed 6 code checks",
       verse: (reference: string) => `${reference}, from the fixed list`,
       weatherFailed: "Weather: the source didn't answer. Left off the card.",
       otherFailed: (note: string) => `The check failed: ${note}. Left off the card.`,
