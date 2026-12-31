@@ -25,6 +25,17 @@ A fresh browser with no cookies, from Lagos to the Sprite in Virginia, 31 Decemb
 | 375 px | Ibadan | 2.2 s | 6.2 s |
 | Median | | **2.3 s** | **10.8 s** |
 
+## The two sample voice notes
+
+Real recordings, sent to Deepgram live each time, three calls each on 31 December 2026.
+
+| Note | Heard in | Confidence | Verdict |
+| --- | --- | --- | --- |
+| [A, a thank-you](../assets/samples/a.m4a), 7.9 s | 245, 400 and 866 ms | 0.97 | Well |
+| [B, she needs you](../assets/samples/b.m4a), 6.7 s | 226, 298 and 619 ms | 0.97 | Call: "She mentioned the hospital." |
+
+Confidence is the mean over the words.
+
 ## Two failures made on purpose
 
 **The weather source cut off.** On 31 December at 18:06:04, with `api.open-meteo.com` taken off the Sprite's allow list:
