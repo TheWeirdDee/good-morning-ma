@@ -9,7 +9,8 @@ fly=$(command -v fly || command -v flyctl)
 "$fly" sprites create -o "$org" "$sprite" || echo "using the Sprite that is already there"
 "$fly" sprites exec -o "$org" -s "$sprite" -- /bin/bash -lc '
   set -e
-  command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+  # The Noto fonts draw names in scripts the bundled fonts do not have.
+  dpkg -s ffmpeg fonts-noto-core fonts-noto-cjk >/dev/null 2>&1 || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core fonts-noto-cjk; }
   umask 077
   [ -f ~/.env ] || printf "OWNER_KEY=%s\nSESSION_SECRET=%s\nPUSHOVER_USER_KEY=\n" "$(openssl rand -base64 18)" "$(openssl rand -hex 32)" > ~/.env
   chmod 600 ~/.env'
