@@ -13,6 +13,7 @@ fly=$(command -v fly || command -v flyctl)
   umask 077
   [ -f ~/.env ] || printf "OWNER_KEY=%s\nSESSION_SECRET=%s\nPUSHOVER_USER_KEY=\n" "$(openssl rand -base64 18)" "$(openssl rand -hex 32)" > ~/.env
   chmod 600 ~/.env'
+"$fly" sprites config update -o "$org" "$sprite" --url-auth public
 "$fly" sprites automations create -o "$org" "$sprite" daily-cards \
   --cron '0 6 * * *' --timezone "$zone" --exec --after sleep_if_woken --timeout 5m \
   -- /bin/bash -lc 'cd ~/app && node dist/server/jobs/daily.js --scheduled'
