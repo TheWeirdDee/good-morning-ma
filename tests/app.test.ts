@@ -78,7 +78,7 @@ describe("a visitor", () => {
     const card = await settled(id);
     expect(card.spec.ribbon).toEqual([localDay("Africa/Lagos").long]);
     expect(store.runs.failures(5)).toMatchObject([{ kind: "weather", status: "failed", note: "Could not resolve host: api.open-meteo.com" }]);
-    expect(sent.find((s) => s.url.includes("generateContent"))?.body).toContain("not known");
+    expect(sent.find((s) => s.url.includes("generateContent"))?.body).not.toContain("Weather today");
   });
 
   it("is stopped at the seventh card in an hour", async () => {

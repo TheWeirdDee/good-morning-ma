@@ -77,7 +77,7 @@ describe("the greeting", () => {
     ["Too short.", "160"], ["You are my number 1 mother in the world.", "digit"], ["Visit www.example.com for a lovely day.", "link"],
     ["Have a lovely day my dear mother 🌹", "emoji"], ["Have a lovely day #blessed my mother", "hashtag"],
     ["Have a <b>lovely</b> day my dear mother.", "plain punctuation"], [`${"May your day be sweet. ".repeat(9)}`, "160"],
-    ["Have a cosy day today, my dear mother.", "cosy"], ["Sending you so much love from all of us.", "us"], ["I hope the rain is gentle on you today.", "rain"],
+    ["Good morning Mummy, I love you so much.", "twice"], ["Have a cosy day today, my dear mother.", "cosy"], ["Sending you so much love from all of us.", "us"], ["I hope the rain is gentle on you today.", "rain"],
   ])("rejects %s", (text, why) => { expect(rejectGreeting(text, [])).toContain(why); });
   it("rejects a repeat whatever its case and punctuation", () => {
     expect(rejectGreeting("May your day be sweet, Mummy!", ["may your day be sweet mummy"])).toContain("repeat");
