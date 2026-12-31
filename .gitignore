@@ -20,3 +20,4 @@ target/
 CLAUDE.md
 AGENTS.md
 .claude/
+.deploy.*/

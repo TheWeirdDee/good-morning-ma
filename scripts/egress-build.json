@@ -1,0 +1,9 @@
+{
+  "rules": [
+    { "include": "package-registries" },
+    { "include": "source-hosting" },
+    { "domain": "geocoding-api.open-meteo.com", "action": "allow" },
+    { "domain": "api.open-meteo.com", "action": "allow" },
+    { "domain": "www.thesportsdb.com", "action": "allow" }
+  ]
+}
