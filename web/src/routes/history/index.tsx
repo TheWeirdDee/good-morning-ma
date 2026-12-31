@@ -16,9 +16,9 @@ function Month({ person }: { person: Kept }) {
   return (
     <>
       <div className="row">
-        <Pill kind="quiet" disabled={at === 0} onClick={() => { setAt(at - 1); }}>{copy.history.earlier}</Pill>
+        {months.length > 1 ? <Pill kind="quiet" disabled={at === 0} onClick={() => { setAt(at - 1); }}>{copy.history.earlier}</Pill> : null}
         <strong className="big">{`${copy.people.months[number - 1] ?? ""} ${year}`}</strong>
-        <Pill kind="quiet" disabled={at === months.length - 1} onClick={() => { setAt(at + 1); }}>{copy.history.later}</Pill>
+        {months.length > 1 ? <Pill kind="quiet" disabled={at === months.length - 1} onClick={() => { setAt(at + 1); }}>{copy.history.later}</Pill> : null}
       </div>
       <ol className="month">
         {Array.from({ length: days }, (_, i) => {
