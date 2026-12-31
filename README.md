@@ -12,7 +12,7 @@ Every morning my mother sends the family a glittery good morning card. And every
 
 ## Try it in a minute
 
-1. Open the [home page](https://good-morning-ma-cavon.sprites.app), type any name and any city, and press **Make her card**. No sign-up. The card plays in about two seconds and its file is ready to share in about eleven ([timed five times](docs/evidence.md#the-judge-path-five-times)).
+1. Open the [home page](https://good-morning-ma-cavon.sprites.app), type her name and her city, and press **Make her card**. No sign-up. The card plays in about two seconds and its file is usually ready to share within twenty ([timed five times](docs/evidence.md#the-judge-path-five-times)).
 2. Open **What was checked** under the card to see where each line came from.
 3. Follow **Now hear what happens when she replies** and press **Listen for me**.
 
@@ -26,7 +26,7 @@ Code decides and the model proposes. The model writes one or two sentences of gr
 | Fetch her weather, last night's result and family birthdays, and check each one | Code | [server/facts](server/facts) |
 | Write the greeting | Model, then seven code checks. If it fails twice, a line from [a fixed list](content/greetings.ts) | [server/facts/greeting.ts](server/facts/greeting.ts) |
 | Pick a verse she hasn't had lately, and a style that isn't yesterday's | Code | [server/cards/choose.ts](server/cards/choose.ts) |
-| Draw the card as a four-second loop | Code, the same in the browser and on the Sprite | [card](card) |
+| Draw the card as a four-second loop | Code. The browser and the Sprite run the same drawing code | [card](card) |
 | Read her voice note and choose Well, Asked, Call or Unsure | Deepgram hears, code decides | [server/listen/verdict.ts](server/listen/verdict.ts) |
 
 A fact that fails its check never reaches the card.
@@ -41,11 +41,11 @@ A fact that fails its check never reaches the card.
 
 ## The three connectors
 
-Every call goes through `http://sprite.internal/v1/gateway`, so no provider key is ever on the Sprite. Each connector is granted to this Sprite alone, and only for the paths below.
+Every call goes through `http://sprite.internal/v1/gateway`, so no Gemini, Deepgram or Pushover API token is ever on the Sprite. Each connector is granted to this Sprite alone, and only for the paths below.
 
 | Connector | Path | What for | Code |
 | --- | --- | --- | --- |
-| Deepgram | `/v1/listen` | Hears her voice note, with the time and confidence of each word | [server/connectors/deepgram.ts](server/connectors/deepgram.ts) |
+| Deepgram | `/v1/listen` | Hears her voice note, with how sure it is of each word | [server/connectors/deepgram.ts](server/connectors/deepgram.ts) |
 | Pushover | `/1/messages.json` | "Mummy's card is ready", with a link that opens that one card | [server/connectors/pushover.ts](server/connectors/pushover.ts) |
 | Gemini | `/v1beta/models/*` | One or two sentences of greeting | [server/facts/greeting.ts](server/facts/greeting.ts) |
 
@@ -57,11 +57,11 @@ Every call goes through `http://sprite.internal/v1/gateway`, so no provider key 
 | **Royal Blessing** | **Butterfly Meadow** | **Blue Peace** |
 | ![Royal Blessing](docs/stills/royal-blessing.jpg) | ![Butterfly Meadow](docs/stills/butterfly-meadow.jpg) | ![Blue Peace](docs/stills/blue-peace.jpg) |
 
-Every rose, teacup and dove is drawn by code in [card/art.ts](card/art.ts) and [card/styles](card/styles). No picture is generated or fetched.
+Sample words, real drawing. Every rose, teacup and dove is drawn by code in [card/art.ts](card/art.ts) and [card/styles](card/styles). No picture is generated or fetched.
 
 ## What was checked
 
-[/proof](https://good-morning-ma-cavon.sprites.app/proof) shows every fact, every connector call, every scheduled run and the network rules in force, failures first. [docs/evidence.md](docs/evidence.md) has the timings and two failures made on purpose.
+[/proof](https://good-morning-ma-cavon.sprites.app/proof) shows the latest 30 runs with every fact checked, the latest 40 connector calls, the scheduled runs and the network rules in force, failures first. [docs/evidence.md](docs/evidence.md) has the timings and two failures made on purpose.
 
 ## Run your own
 
@@ -103,6 +103,7 @@ Between the two, connect Gemini, Deepgram and Pushover in the Fly dashboard and 
 - It can't see whether you sent the card. It asks you.
 - The listener's rules are a list of English words, so they can miss a worry said another way. "She's fine." needs something glad and no worry in the note, and the page always shows her words and plays her note. Other languages show a transcript and ask you to listen.
 - Deepgram doesn't list Igbo or Nigerian Pidgin.
+- Names in most of the world's scripts work on the Sprite, which has the Noto fonts installed. On your own machine that depends on its fonts.
 - Facts are as true as their sources. A fact that fails its check is left off.
 - A match is only on the card if the club played at home last night, because that is what the free results source gives.
 - iPhones can't share a voice note straight into a website. Choose the file, or play the note aloud and record it on the page.

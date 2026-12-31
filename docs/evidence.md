@@ -1,6 +1,6 @@
 # Evidence
 
-All of this ran on the live Sprite at https://good-morning-ma-cavon.sprites.app. Times are UTC. The same records, with everything since, are on [/proof](https://good-morning-ma-cavon.sprites.app/proof).
+All of this ran on the live Sprite at https://good-morning-ma-cavon.sprites.app. Times are UTC. The latest runs and calls are on [/proof](https://good-morning-ma-cavon.sprites.app/proof), which keeps the newest 30 runs and 40 calls, so older rows here will have scrolled off it.
 
 ## Morning runs
 
