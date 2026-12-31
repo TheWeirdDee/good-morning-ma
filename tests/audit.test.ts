@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { chooseHeadline } from "../card/headline.js";
 import { createApp } from "../server/app.js";
@@ -60,6 +61,13 @@ describe("found by an outside reader", () => {
       store.cards.fail("early", "paint");
       expect(await (await post("/api/owner/people/p/card", {}, { cookie })).json()).toMatchObject({ day: "2027-01-01", status: "making" });
     } finally { vi.useRealTimers(); }
+  });
+  it("plays back a note whose type the phone left out", async () => {
+    store.recipients.save("p", { calledName: "Mummy", city: lagos, signOff: "x", club: null, flower: "rose", verseList: "kjv", speaks: "en", phone: null, born: null, birthdays: [] });
+    const cookie = ((await post("/api/owner/unlock", { key: "test-owner-key" })).headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+    const sent = await app.request("/api/replies?person=p&consent=yes", { method: "POST", headers: { cookie }, body: readFileSync(new URL("../assets/samples/a.m4a", import.meta.url)) });
+    const { id } = await sent.json() as { id: string };
+    expect((await app.request(`/api/replies/${id}/audio`, { headers: { cookie } })).headers.get("content-type")).toBe("audio/mp4");
   });
   it("counts one home's IPv6 addresses as one visitor", () => {
     expect(network("2a01:db8:1:1::1")).toBe(network("2a01:0db8:1:1:ffff::2"));

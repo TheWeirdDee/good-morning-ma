@@ -51,7 +51,19 @@ async function keepAudio(bytes: Uint8Array, id: string): Promise<string | null> 
   return null;
 }
 
-const soundType = (type: string | undefined) => (type && /^(audio|video)\/[\w.+-]+$/.test(type.split(";")[0] ?? "") ? (type.split(";")[0] ?? "") : "application/octet-stream");
+/** What the first bytes say it is, for a phone that sends a file without its type. A browser won't play an unknown one. */
+function typeInside(bytes: Uint8Array): string {
+  const text = String.fromCharCode(...bytes.subarray(0, 12));
+  if (text.startsWith("OggS")) return "audio/ogg";
+  if (text.slice(4, 8) === "ftyp") return "audio/mp4";
+  if (text.startsWith("RIFF")) return "audio/wav";
+  if (text.startsWith("#!AMR")) return "audio/amr";
+  if (text.startsWith("\x1a\x45\xdf\xa3")) return "audio/webm";
+  if (bytes[0] === 0xff && ((bytes[1] ?? 0) & 0xf6) === 0xf0) return "audio/aac";
+  if (text.startsWith("ID3") || (bytes[0] === 0xff && ((bytes[1] ?? 0) & 0xe0) === 0xe0)) return "audio/mpeg";
+  return "application/octet-stream";
+}
+const soundType = (type: string | undefined, bytes: Uint8Array) => (type && /^(audio|video)\/[\w.+-]+$/.test(type.split(";")[0] ?? "") ? (type.split(";")[0] ?? "") : typeInside(bytes));
 
 export function sampleRoutes({ store }: Work): Hono {
   const app = new Hono();
@@ -94,14 +106,18 @@ export function replyRoutes({ store, later }: Work): Hono {
     const id = newId();
     const shared = c.req.query("shared");
     let file: string | null;
-    let mime = soundType(c.req.header("content-type"));
+    let mime: string;
     if (shared) {
       const kept = store.replies.get(shared);
       if (!kept || kept.recipientId !== null) return c.json({ error: "gone" }, 404);
       file = await keepAudio(new Uint8Array(await readFile(kept.file)), id);
       mime = kept.mime;
       if (file) { await rm(kept.file, { force: true }); store.replies.remove(kept.id); }
-    } else file = await keepAudio(new Uint8Array(await c.req.arrayBuffer()), id);
+    } else {
+      const bytes = new Uint8Array(await c.req.arrayBuffer());
+      file = await keepAudio(bytes, id);
+      mime = soundType(c.req.header("content-type"), bytes);
+    }
     if (!file) return c.json({ error: "too_long" }, 413);
     store.replies.create({ id, recipientId: person.id, file, mime, day: localDay(person.city.timezone).iso });
     const reply = store.replies.get(id);
@@ -140,9 +156,10 @@ export function shareTarget({ store }: Work): Hono {
     const note = (await c.req.parseBody())["note"];
     if (!(note instanceof File)) return c.redirect("/reply/new", 303);
     const id = newId();
-    const file = await keepAudio(new Uint8Array(await note.arrayBuffer()), id);
+    const bytes = new Uint8Array(await note.arrayBuffer());
+    const file = await keepAudio(bytes, id);
     if (!file) return c.redirect("/reply/new", 303);
-    store.replies.create({ id, recipientId: null, file, mime: soundType(note.type), day: localDay(config.senderTimezone).iso });
+    store.replies.create({ id, recipientId: null, file, mime: soundType(note.type, bytes), day: localDay(config.senderTimezone).iso });
     store.replies.fail(id);
     return c.redirect(`/reply/new?shared=${id}`, 303);
   });
