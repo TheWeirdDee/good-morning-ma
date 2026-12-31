@@ -1,0 +1,22 @@
+# private
+internal/
+PRD*.md
+.env
+.env.*
+!.env.example
+
+# build and dependencies
+node_modules/
+.next/
+.vercel/
+dist/
+target/
+
+# run-time data on the Sprite
+/data/
+
+# machine and assistant files
+.DS_Store
+CLAUDE.md
+AGENTS.md
+.claude/
