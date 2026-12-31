@@ -83,7 +83,7 @@ export const copy = {
       status: { checked: "checked", failed: "failed", none: "none", off: "off" },
       weather: (words: string, time: string, ms: number) =>
         `Open-Meteo, ${words}, fetched ${time}, ${ms} ms`,
-      greeting: "Written by the model, passed 6 code checks",
+      greeting: "Written by the model, passed 7 code checks",
       verse: (reference: string) => `${reference}, from the fixed list`,
       weatherFailed: "Weather: the source didn't answer. Left off the card.",
       otherFailed: (note: string) => `The check failed: ${note}. Left off the card.`,
@@ -109,8 +109,8 @@ export const copy = {
     weather: (city: string, degrees: number, words: string) =>
       `${city} today: ${degrees}° and ${words}`,
     umbrella: "carry your umbrella",
-    result: (home: string, homeScore: number, awayScore: number, away: string) =>
-      `${home} ${homeScore} - ${awayScore} ${away} last night`,
+    result: (home: string, homeScore: number, awayScore: number, away: string, evening: boolean) =>
+      `${home} ${homeScore} - ${awayScore} ${away} ${evening ? "last night" : "yesterday"}`,
     birthday: (name: string) => `Today is ${name}'s birthday`,
   },
 
@@ -277,6 +277,7 @@ export const copy = {
     kind: { visitor: "Visitor", scheduled: "Scheduled", manual: "By hand" },
     noFailures: "None in the record.",
     allow: "allow",
+    egressFile: "The live rules can't be read just now, so this is the rule file.",
     egressRest: "Everything else is refused.",
     commit: (sha: string) => `Running commit ${sha}`,
     runs: "The last 30 runs",

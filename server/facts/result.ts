@@ -3,7 +3,7 @@ import type { Fact } from "../../card/spec.js";
 import { copy } from "../../content/copy.js";
 import type { Store } from "../db/index.js";
 import { getJson, SourceError } from "../net.js";
-import { localDay, plusDays, type Day } from "../time.js";
+import { localDay, localTime, plusDays, type Day } from "../time.js";
 
 const HOST = "https://www.thesportsdb.com/api/v1/json/123";
 const SOURCE = "TheSportsDB";
@@ -31,7 +31,7 @@ export function checkResult(event: Event | undefined, teamId: string, today: Day
   const home = score(event.intHomeScore);
   const away = score(event.intAwayScore);
   if (home === null || away === null) return { failed: "a score is missing" };
-  return { line: copy.onCard.result(event.strHomeTeam, home, away, event.strAwayTeam) };
+  return { line: copy.onCard.result(event.strHomeTeam, home, away, event.strAwayTeam, Number(localTime(timezone, start.toISOString()).slice(0, 2)) >= 17) };
 }
 
 export async function resultFact(store: Store, club: string | null, today: Day, timezone: string): Promise<Fact> {
