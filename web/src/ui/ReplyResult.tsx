@@ -39,7 +39,7 @@ function HouseResult({ result, audio, actions }: Pick<Props, "result" | "audio" 
               <ul className="found">{group.items.map((item, i) => <li key={i}><strong>{item.text}</strong>{copy.reply.asked.from(item.sentence)}</li>)}</ul>
             </section>
           )) : null}
-          {result.transcript && verdict !== "asked" ? <blockquote>{result.transcript}</blockquote> : null}
+          {result.transcript ? <blockquote>{result.transcript}</blockquote> : null}
           <audio controls preload="none" src={audio} />
           <p className="small data centre">{copy.sample.tookMs(result.listenMs)}</p>
           {actions}

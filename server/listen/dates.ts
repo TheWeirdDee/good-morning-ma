@@ -23,6 +23,9 @@ const nextIn = (month: number, day: number, today: Day): Day | null => {
   return found && found.iso < today.iso ? real(today.year + 1, month, day) : found;
 };
 
+/** "We went on Sunday" is the Sunday just gone. */
+const isOver = (before: string) => /\b(went|was|were|came|saw|did|had|visited|attended|since)\b/.test(before) && !/\b(will|would|hope|hoping|want|wanted|can|should|please|is|are|supposed)\b/.test(before);
+
 const rules: readonly { pattern: RegExp; day: (match: RegExpMatchArray, today: Day) => Day | null }[] = [
   { pattern: /\bday after tomorrow\b/g, day: (_, today) => plusDays(today, 2) },
   { pattern: /(?<!day after )\btomorrow\b/g, day: (_, today) => plusDays(today, 1) },
@@ -33,7 +36,7 @@ const rules: readonly { pattern: RegExp; day: (match: RegExpMatchArray, today: D
     day: (match, today) => {
       const wanted = weekdays.indexOf(match[2] ?? "");
       const now = weekdays.indexOf(today.weekday.toLowerCase());
-      if (match[1] === "last ") return plusDays(today, -(((now - wanted + 6) % 7) + 1));
+      if (match[1] === "last " || (!match[1] && isOver((match.input ?? "").slice(0, match.index)))) return plusDays(today, -(((now - wanted + 6) % 7) + 1));
       return plusDays(today, ((wanted - now + 6) % 7) + 1);
     },
   },

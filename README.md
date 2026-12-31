@@ -101,7 +101,7 @@ Between the two, connect Gemini, Deepgram and Pushover in the Fly dashboard and 
 
 - It never sends for you. You press send.
 - It can't see whether you sent the card. It asks you.
-- The listener's rules are a list of English words, so they can miss a worry said another way. "She's fine." needs something glad and no worry in the note, and the page always shows her words and plays her note. Other languages show a transcript and ask you to listen.
+- The listener's rules are a list of English words, so they can miss a worry said another way. "She's fine." needs something glad, no worry, and no sentence the rules can't place. The page always shows her words and plays her note. Other languages show a transcript and ask you to listen.
 - Deepgram doesn't list Igbo or Nigerian Pidgin.
 - Names in most of the world's scripts work on the Sprite, which has the Noto fonts installed. On your own machine that depends on its fonts.
 - Facts are as true as their sources. A fact that fails its check is left off.
