@@ -13,6 +13,8 @@ fly=$(command -v fly || command -v flyctl)
   dpkg -s ffmpeg fonts-noto-core fonts-noto-cjk >/dev/null 2>&1 || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core fonts-noto-cjk; }
   umask 077
   [ -f ~/.env ] || printf "OWNER_KEY=%s\nSESSION_SECRET=%s\nPUSHOVER_USER_KEY=\n" "$(openssl rand -base64 18)" "$(openssl rand -hex 32)" > ~/.env
+  # The app has to know the zone too, or it takes the morning run for one fired by hand.
+  sed -i "/^SENDER_TZ=/d" ~/.env; echo "SENDER_TZ='"$zone"'" >> ~/.env
   chmod 600 ~/.env'
 "$fly" sprites config update -o "$org" "$sprite" --url-auth public
 "$fly" sprites automations create -o "$org" "$sprite" daily-cards \

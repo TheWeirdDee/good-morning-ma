@@ -12,7 +12,7 @@ const env = z.object({
   PORT: z.coerce.number().int().default(8080),
   DATA_DIR: z.string().default("data"),
   PUBLIC_URL: z.string().trim().default("http://localhost:8080"),
-  SENDER_TZ: z.string().default("Africa/Lagos"),
+  SENDER_TZ: z.string().trim().transform((zone) => zone || "Africa/Lagos").default("Africa/Lagos"),
   WAKE_TIME: z.string().regex(/^\d\d:\d\d$/).default("06:00"),
   OWNER_KEY: optional,
   SESSION_SECRET: optional,
