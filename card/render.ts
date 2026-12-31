@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -27,7 +28,9 @@ export async function renderCard(
   spec: CardSpec, folder: string, onFile: (name: "card.png" | "card.mp4" | "card.gif") => void = () => undefined,
 ): Promise<RenderTimes> {
   await mkdir(folder, { recursive: true });
-  const file = (name: string) => join(folder, name);
+  // Its own unfinished files, so two paints of one card can never write into each other.
+  const mark = randomBytes(6).toString("hex");
+  const file = (name: string) => join(folder, name.replace("tmp.", `tmp-${mark}.`));
   const paint = prepareCard(spec, nodeSurface);
   const surface = nodeSurface(CARD_WIDTH, CARD_HEIGHT);
 
