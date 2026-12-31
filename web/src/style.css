@@ -93,4 +93,4 @@ body.call { background: #fff; color: #111; font-family: system-ui, -apple-system
 .under { margin-top: 12px; } .card-frame .tile-name { margin: 0; color: #4a0010; font-size: 20px; text-align: center; padding: 8px 4px 2px; }
 .remove { margin-top: 24px; padding-top: 20px; border-top: 2px dashed #d4a017; } .birthday { padding-bottom: 12px; border-bottom: 1px solid #e2c98a; }
 main:focus { outline: none; box-shadow: none; } .call-note { font-size: 17px; margin-top: 10px; } .call-screen h1:focus { outline: none; }
-@media (max-width: 480px) { .wall .pill { padding: 8px 12px; font-size: 16px; } .wall .card-frame { padding: 6px; border-radius: 16px; } }
+@media (max-width: 480px) { .stack-gap > .chips { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .stack-gap > .chips .chip { padding: 8px 6px; } .wall .pill { padding: 8px 12px; font-size: 16px; } .wall .card-frame { padding: 6px; border-radius: 16px; } }

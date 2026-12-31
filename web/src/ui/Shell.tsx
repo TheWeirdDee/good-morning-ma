@@ -17,7 +17,7 @@ const ownerPath = (path: string) => /^\/(today|people|history)/.test(path) || (/
 
 function Counter({ count }: { count: number }) {
   const digits = String(count).padStart(6, "0");
-  return <p className="counter">{copy.site.counterLabel} <span className="digits" aria-label={String(count)}>{[...digits].map((d, i) => <b key={i} aria-hidden="true">{d}</b>)}</span></p>;
+  return <p className="counter">{copy.site.counterLabel} <span className="digits" role="img" aria-label={String(count)}>{[...digits].map((d, i) => <b key={i} aria-hidden="true">{d}</b>)}</span></p>;
 }
 
 export function Shell({ children, path }: { children: ReactNode; path: string }) {
