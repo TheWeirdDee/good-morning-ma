@@ -26,3 +26,7 @@ Bible verses are whole verses of the King James Version, from Project Gutenberg 
 
 - Weather and city lookup: [Open-Meteo](https://open-meteo.com/), CC BY 4.0
 - Football results: [TheSportsDB](https://www.thesportsdb.com/)
+
+## Voice
+
+The two sample voice notes in `assets/samples/` were recorded by Divine for this demo.
