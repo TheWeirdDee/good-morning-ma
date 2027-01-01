@@ -2,13 +2,14 @@
 // Usage: node scripts/gate/render.mjs, into sheet/
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 
 const font = fileURLToPath(new URL("../../assets/fonts/GreatVibes.ttf", import.meta.url));
 const out = "sheet";
+const ffmpeg = existsSync("/usr/bin/ffmpeg") ? "/usr/bin/ffmpeg" : "ffmpeg";
 const FPS = 24;
 const W = 1080;
 const H = (W * 1350) / 1080;
@@ -133,7 +134,7 @@ function draw(t) {
 }
 
 const run = (args, stdin) => {
-  const child = spawn("ffmpeg", ["-y", "-loglevel", "error", ...args], { stdio: [stdin ? "pipe" : "ignore", "inherit", "inherit"] });
+  const child = spawn(ffmpeg, ["-y", "-loglevel", "error", ...args], { stdio: [stdin ? "pipe" : "ignore", "inherit", "inherit"] });
   return { child, done: once(child, "close").then(([code]) => { if (code !== 0) throw new Error(`ffmpeg exited ${code}`); }) };
 };
 

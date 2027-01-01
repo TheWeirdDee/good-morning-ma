@@ -6,11 +6,12 @@ import { join } from "node:path";
 import { prepareCard } from "./draw.js";
 import { nodeSurface } from "./node.js";
 import { CARD_HEIGHT, CARD_WIDTH, FPS, FRAMES, STILL_AT, type CardSpec } from "./spec.js";
+import { tool } from "./tool.js";
 
 export interface RenderTimes { pngMs: number; mp4Ms: number; gifMs: number }
 
 function ffmpeg(args: readonly string[], piped: boolean) {
-  const child = spawn("ffmpeg", ["-y", "-loglevel", "error", ...args], { stdio: [piped ? "pipe" : "ignore", "ignore", "pipe"] });
+  const child = spawn(tool("ffmpeg"), ["-y", "-loglevel", "error", ...args], { stdio: [piped ? "pipe" : "ignore", "ignore", "pipe"] });
   let complaint = "";
   child.stderr?.on("data", (chunk: Buffer) => { complaint = (complaint + chunk.toString()).slice(-2000); });
   const done = new Promise<void>((resolve, reject) => {
