@@ -19,7 +19,7 @@ git archive --format=tar.gz -o "$work/app.tgz" "$sha"
 policy scripts/egress-build.json
 run "set -e
   rm -rf ~/next && mkdir ~/next && tar -xzf /tmp/app.tgz -C ~/next && cd ~/next
-  npm ci --no-audit --no-fund
+  npm ci --ignore-scripts --no-audit --no-fund
   npm run build
   printf %s '$sha' > COMMIT
   grep -v '^PUBLIC_URL=\|^DATA_DIR=' ~/.env > .env.new || true
