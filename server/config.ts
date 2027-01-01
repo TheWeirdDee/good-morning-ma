@@ -30,5 +30,6 @@ export const config = {
   /** Without one in .env, sessions end when the process does. */
   sessionSecret: env.SESSION_SECRET ?? randomBytes(32).toString("base64url"),
   pushoverUser: env.PUSHOVER_USER_KEY,
-  gateway: "http://sprite.internal/v1/gateway",
+  /** This address exists only inside the Sprite, and it answers on http alone. */
+  gateway: "http://sprite.internal/v1/gateway", // NOSONAR
 } as const;
