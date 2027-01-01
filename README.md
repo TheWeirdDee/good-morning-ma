@@ -22,7 +22,7 @@ The last screen is the point of the whole thing. Everything else is as loud as h
 
 ## Contents
 
-[Try it in a minute](#try-it-in-a-minute) · [How it works](#how-it-works) · [How it listens](#how-it-listens) · [What runs on the Sprite](#what-runs-on-the-sprite) · [The three connectors](#the-three-connectors) · [The six styles](#the-six-styles) · [What was checked](#what-was-checked) · [Run your own](#run-your-own) · [Find your way around the code](#find-your-way-around-the-code) · [Respect and consent](#respect-and-consent) · [Limits](#limits) · [Credits](#credits)
+[Try it in a minute](#try-it-in-a-minute) · [How it works](#how-it-works) · [How it listens](#how-it-listens) · [What runs on the Sprite](#what-runs-on-the-sprite) · [The three connectors](#the-three-connectors) · [The six styles](#the-six-styles) · [What was checked](#what-was-checked) · [Run your own](#run-your-own) · [Find your way around the code](#find-your-way-around-the-code) · [Respect and consent](#respect-and-consent) · [Who ran it](#who-ran-it-and-what-changed-because-of-them) · [Limits](#limits) · [Credits](#credits)
 
 ## Try it in a minute
 
@@ -164,6 +164,10 @@ The deploy script opens the package registry to the Sprite only while it install
 - It asks you to confirm that she knows you use it to listen to her notes. Without that tick, nothing is sent to be heard.
 - Her page, her cards and her notes open only with your key. A card's phone link opens that card and nothing else.
 - On the public proof page she is "Person 1".
+
+## Who ran it and what changed because of them
+
+One person outside the build has run it. They shared a card and didn't realise they had to come back and press "Yes, sent". So now the card marks itself as sent when the phone says the share went through, and a button undoes it: [web/src/ui/CardStage.tsx](web/src/ui/CardStage.tsx).
 
 ## Limits
 
