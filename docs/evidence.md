@@ -19,6 +19,8 @@ Before the app existed, a test automation fired by itself at 16:36:01 and 16:37:
 
 The card from that run was a Happy New Year card in Butterfly Meadow, for Mummy in Lagos. The message arrived on Divine's phone, and Divine sent the card to her. She has agreed to the cards.
 
+The card now marks itself as sent when the phone says the share went through. Checked on Divine's iPhone with a real WhatsApp share on 1 January: the page went from "Sent at 07:14" to "Sent at 09:08" by itself, with no question asked.
+
 ## The judge path, five times
 
 A fresh browser with no cookies, from Lagos to the Sprite in Virginia, 31 December 2026. The clock starts when "Make her card" is pressed.
