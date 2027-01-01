@@ -37,22 +37,17 @@ The family pages, with her details, her past cards and her real voice notes, ope
 Code decides and the model proposes. The model writes one or two sentences of greeting, and nothing else.
 
 ```mermaid
-flowchart TD
-    wake["06:00 in Lagos: the Sprite wakes"] --> facts["Fetch and check the weather, the result and family birthdays"]
-    wake --> greet["Gemini writes a greeting"]
-    greet --> checks{"Seven code checks"}
-    checks -->|pass| paint["Code draws the card: MP4, GIF and PNG"]
-    checks -->|fail twice| fixed["A line from a fixed list"] --> paint
-    facts -->|only what passed| paint
-    paint --> ping["Pushover messages my phone"]
-    ping --> send(["I press send"])
-    send --> note["She replies with a voice note"]
-    note --> hear["Deepgram hears the words"]
-    hear --> decide{"Code decides"}
-    decide --> well["Well"]
-    decide --> asked["Asked"]
-    decide --> unsure["Unsure"]
+flowchart LR
+    wake["06:00<br/>Sprite wakes"] --> facts["Facts fetched<br/>and checked"] --> greet["Gemini greets,<br/>code checks it"] --> paint["Code paints<br/>the card"] --> ping["Pushover<br/>pings me"] --> send(["I press<br/>send"])
+```
+
+```mermaid
+flowchart LR
+    note["Her voice note"] --> hear["Deepgram hears<br/>the words"] --> decide{"Code<br/>decides"}
     decide --> call["Call her"]
+    decide --> unsure["Unsure"]
+    decide --> asked["Asked"]
+    decide --> well["She's fine"]
 ```
 
 | Step | Who does it | Where |
