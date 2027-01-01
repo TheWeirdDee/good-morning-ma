@@ -69,6 +69,12 @@ export function CardStage({ id, token = null, mode, onRemake }: { id: string; to
     const next = await call<CardView>(`/api/cards/${id}/mark${query}`, { json: { status } });
     if (next.ok) { set(next.data); setAsking(false); } else setProblem(copy.home.errors.down);
   };
+  /** A finished share marks the card by itself. Otherwise only the sender knows, so ask. */
+  const shared = (done: boolean) => {
+    if (card.status === "sent") return;
+    if (done) void mark("sent");
+    else setAsking(true);
+  };
   const shown = wanted ? { ...spec, style: wanted } : spec;
   const live: CardView = wanted ? { ...card, spec: shown, painted: null } : card;
   const sender = mode === "sender" && card.family;
@@ -81,7 +87,7 @@ export function CardStage({ id, token = null, mode, onRemake }: { id: string; to
           {sender ? <StatusLine card={card} /> : null}
           {card.steps.paint === undefined && card.status === "making" ? <Steps card={card} /> : null}
           <div className="stack-gap">
-            <Share card={live} token={token} canvas={canvas} label={sender ? copy.today.send(card.calledName) : copy.card.send} {...(sender ? { onShared: () => { setAsking(true); } } : {})} />
+            <Share card={live} token={token} canvas={canvas} label={sender ? copy.today.send(card.calledName) : copy.card.send} {...(sender ? { onShared: shared } : {})} />
             {asking && card.status !== "sent" ? (
               <div role="status"><p className="big">{copy.today.didYouSend}</p><div className="row"><Pill onClick={() => void mark("sent")}>{copy.today.yesSent}</Pill><Pill kind="quiet" onClick={() => { setAsking(false); }}>{copy.today.notYet}</Pill></div></div>
             ) : null}
@@ -89,6 +95,7 @@ export function CardStage({ id, token = null, mode, onRemake }: { id: string; to
               <div className="row">
                 {choosing ? null : <Pill kind="quiet" onClick={() => { setChoosing(true); }}>{copy.today.changeStyle}</Pill>}
                 {card.status === "ready" ? <Pill kind="quiet" onClick={() => void mark("skipped")}>{copy.today.skip}</Pill> : null}
+                {card.status === "sent" ? <Pill kind="quiet" onClick={() => void mark("ready")}>{copy.today.notSent}</Pill> : null}
               </div>
             ) : null}
             {choosing ? (

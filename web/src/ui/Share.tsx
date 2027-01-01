@@ -40,7 +40,7 @@ function saveFile(file: Blob, name: string) {
   setTimeout(() => { URL.revokeObjectURL(url); }, 60_000);
 }
 
-export function Share({ card, token, canvas, label, onShared }: { card: CardView; token: string | null; canvas: RefObject<HTMLCanvasElement | null>; label: string; onShared?: () => void }) {
+export function Share({ card, token, canvas, label, onShared }: { card: CardView; token: string | null; canvas: RefObject<HTMLCanvasElement | null>; label: string; /** True when the phone reports the share went through, false when it can't tell. */ onShared?: (done: boolean) => void }) {
   const [plan, setPlan] = useState<Plan>({ kind: "waiting" });
   const [saved, setSaved] = useState(false);
   const still = useStill();
@@ -66,17 +66,17 @@ export function Share({ card, token, canvas, label, onShared }: { card: CardView
   const press = () => {
     if (plan.kind === "share") {
       const { file } = plan;
-      navigator.share({ files: [file] }).then(() => onShared?.(), (error: unknown) => {
+      navigator.share({ files: [file] }).then(() => onShared?.(true), (error: unknown) => {
         // Closing the sheet is not a failure. Anything else falls back to saving.
-        if (error instanceof DOMException && error.name === "AbortError") onShared?.();
+        if (error instanceof DOMException && error.name === "AbortError") onShared?.(false);
         else setPlan({ kind: "save", file });
       });
     } else if (plan.kind === "save") {
       saveFile(plan.file, plan.file.name);
       setSaved(true);
-      onShared?.();
+      onShared?.(false);
     } else if (plan.kind === "picture") {
-      canvas.current?.toBlob((blob) => { if (blob) { saveFile(blob, "good-morning.png"); setSaved(true); onShared?.(); } }, "image/png");
+      canvas.current?.toBlob((blob) => { if (blob) { saveFile(blob, "good-morning.png"); setSaved(true); onShared?.(false); } }, "image/png");
     }
   };
   const text = { waiting: copy.card.painting, share: label, save: copy.card.save, picture: copy.card.savePicture }[plan.kind];

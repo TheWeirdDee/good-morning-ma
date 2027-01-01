@@ -144,6 +144,7 @@ export const copy = {
     didYouSend: "Did you send it?",
     yesSent: "Yes, sent",
     notYet: "Not yet",
+    notSent: "I didn't send it",
     empty: (time: string) => `No card yet today. The next one is made at ${time}.`,
     makeNow: "Make one now",
     noPeople: "Add the first person you want to greet.",
