@@ -36,19 +36,7 @@ The family pages, with her details, her past cards and her real voice notes, ope
 
 Code decides and the model proposes. The model writes one or two sentences of greeting, and nothing else.
 
-```mermaid
-flowchart LR
-    wake["06:00<br/>Sprite wakes"] --> facts["Facts fetched<br/>and checked"] --> greet["Gemini greets,<br/>code checks it"] --> paint["Code paints<br/>the card"] --> ping["Pushover<br/>pings me"] --> send(["I press<br/>send"])
-```
-
-```mermaid
-flowchart LR
-    note["Her voice note"] --> hear["Deepgram hears<br/>the words"] --> decide{"Code<br/>decides"}
-    decide --> call["Call her"]
-    decide --> unsure["Unsure"]
-    decide --> asked["Asked"]
-    decide --> well["She's fine"]
-```
+![Every morning: the Sprite wakes at 06:00, facts are fetched and checked, Gemini writes a greeting, code runs seven checks and paints the card, and Pushover pings my phone. When she replies: Deepgram hears the words, then code decides between Call her, Unsure, Asked and Well.](docs/how.svg)
 
 | Step | Who does it | Where |
 | --- | --- | --- |

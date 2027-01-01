@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8E0024"/></marker></defs>
+<rect x="3" y="3" width="954" height="414" rx="18" fill="#FFF8E7" stroke="#D4A017" stroke-width="5"/>
+<text x="30" y="42" text-anchor="start" font-size="19" font-weight="700" fill="#8E0024">Every morning</text>
+<rect x="30" y="60" width="138" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="99.0" y="91.0" font-size="17" font-weight="700" fill="#3B0A1A">06:00</text>
+<text x="99.0" y="111.0" font-size="14" font-weight="400" fill="#3B0A1A">Sprite wakes</text>
+<rect x="182" y="60" width="138" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="251.0" y="91.0" font-size="17" font-weight="700" fill="#3B0A1A">Facts</text>
+<text x="251.0" y="111.0" font-size="14" font-weight="400" fill="#3B0A1A">fetched, checked</text>
+<path d="M168 95L181 95" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="334" y="60" width="138" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="403.0" y="91.0" font-size="17" font-weight="700" fill="#3B0A1A">Gemini</text>
+<text x="403.0" y="111.0" font-size="14" font-weight="400" fill="#3B0A1A">writes a greeting</text>
+<path d="M320 95L333 95" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="486" y="60" width="138" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="555.0" y="91.0" font-size="17" font-weight="700" fill="#3B0A1A">Code</text>
+<text x="555.0" y="111.0" font-size="14" font-weight="400" fill="#3B0A1A">runs 7 checks</text>
+<path d="M472 95L485 95" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="638" y="60" width="138" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="707.0" y="91.0" font-size="17" font-weight="700" fill="#3B0A1A">Code</text>
+<text x="707.0" y="111.0" font-size="14" font-weight="400" fill="#3B0A1A">paints the card</text>
+<path d="M624 95L637 95" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="790" y="60" width="138" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="859.0" y="91.0" font-size="17" font-weight="700" fill="#3B0A1A">Pushover</text>
+<text x="859.0" y="111.0" font-size="14" font-weight="400" fill="#3B0A1A">pings my phone</text>
+<path d="M776 95L789 95" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="30" y="188" text-anchor="start" font-size="19" font-weight="700" fill="#8E0024">When she replies</text>
+<rect x="30" y="265" width="170" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="115.0" y="296.0" font-size="17" font-weight="700" fill="#3B0A1A">Her voice note</text>
+<text x="115.0" y="316.0" font-size="14" font-weight="400" fill="#3B0A1A">shared by me</text>
+<path d="M200 300L238 300" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="240" y="265" width="170" height="70" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="325.0" y="296.0" font-size="17" font-weight="700" fill="#3B0A1A">Deepgram</text>
+<text x="325.0" y="316.0" font-size="14" font-weight="400" fill="#3B0A1A">hears the words</text>
+<path d="M410 300L448 300" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="450" y="265" width="150" height="70" rx="12" fill="#8E0024" stroke="#D4A017" stroke-width="2.5"/>
+<text x="525.0" y="296.0" font-size="17" font-weight="700" fill="#FFFFFF">Code decides</text>
+<text x="525.0" y="316.0" font-size="14" font-weight="400" fill="#FFFFFF">worry comes first</text>
+<rect x="690" y="168" width="240" height="50" rx="12" fill="#111111" stroke="#111111" stroke-width="2.5"/>
+<text x="810.0" y="189.0" font-size="17" font-weight="700" fill="#FFFFFF">Call her</text>
+<text x="810.0" y="209.0" font-size="14" font-weight="400" fill="#FFFFFF">the glitter stops</text>
+<path d="M600 300L688 193" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="690" y="227" width="240" height="50" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="810.0" y="248.0" font-size="17" font-weight="700" fill="#3B0A1A">Unsure</text>
+<text x="810.0" y="268.0" font-size="14" font-weight="400" fill="#3B0A1A">I listen myself</text>
+<path d="M600 300L688 252" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="690" y="286" width="240" height="50" rx="12" fill="#FFFFFF" stroke="#D4A017" stroke-width="2.5"/>
+<text x="810.0" y="307.0" font-size="17" font-weight="700" fill="#3B0A1A">Asked</text>
+<text x="810.0" y="327.0" font-size="14" font-weight="400" fill="#3B0A1A">days and amounts</text>
+<path d="M600 300L688 311" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="690" y="345" width="240" height="50" rx="12" fill="#FFD54F" stroke="#D4A017" stroke-width="2.5"/>
+<text x="810.0" y="366.0" font-size="17" font-weight="700" fill="#3B0A1A">Well</text>
+<text x="810.0" y="386.0" font-size="14" font-weight="400" fill="#3B0A1A">“She’s fine.”</text>
+<path d="M600 300L688 370" stroke="#8E0024" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+</svg>
