@@ -4,6 +4,8 @@ Every morning my mother sends the family a glittery good morning card. And every
 
 **Try it: https://good-morning-ma-cavon.sprites.app** (no sign-up)
 
+**Watch the demo: https://www.youtube.com/watch?v=VQWmZdaToPo** (1 min 43)
+
 [![CI](https://github.com/TheWeirdDee/good-morning-ma/actions/workflows/ci.yml/badge.svg)](https://github.com/TheWeirdDee/good-morning-ma/actions/workflows/ci.yml)
 
 ![A glittery Happy New Year card for Mummy, with roses and fireworks](docs/card.gif)
