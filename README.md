@@ -114,7 +114,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:8080. Cards, weather and sharing all work. The greeting comes from the fixed list, and voice notes can't be heard, because the connectors only exist on a Sprite. To open your own pages, set `OWNER_KEY` in a `.env` file first: see [.env.example](.env.example).
+Open http://localhost:8080. Cards, weather and sharing all work. The greeting comes from the fixed list, and voice notes can't be heard, because the connectors only exist on a Sprite. Names in other scripts use your computer's own fonts; setup installs the Noto fonts on a Sprite. To open your own pages, set `OWNER_KEY` in a `.env` file first: see [.env.example](.env.example).
 
 To check a change:
 
@@ -167,15 +167,11 @@ The deploy script opens the package registry to the Sprite only while it install
 
 ## Limits
 
-- It never sends for you. You press send.
-- It can't see whether you sent the card. It asks you.
-- The listener's rules are a list of English words, so they can miss a worry said another way. "She's fine." needs something glad, no worry, and no sentence the rules can't place. The page always shows her words and plays her note. Other languages show a transcript and ask you to listen.
-- Deepgram doesn't list Igbo or Nigerian Pidgin.
-- Names in most of the world's scripts work on the Sprite, which has the Noto fonts installed. On your own machine that depends on its fonts.
-- Facts are as true as their sources. A fact that fails its check is left off.
-- A match is only on the card if the club played at home last night, because that is what the free results source gives.
-- iPhones can't share a voice note straight into a website. Choose the file, or play the note aloud and record it on the page.
-- One Sprite in Virginia on Fly's Free plan.
+- It never sends for you. You press send, and the card is marked as sent when your phone says the share went through. If you save the file instead, it asks you.
+- The listener's rules are English words, so they can miss a worry said another way. That is why her words and her note are always on the page. For Yoruba, Hausa and Swahili it shows the words and asks you to listen. Deepgram doesn't list Igbo or Nigerian Pidgin.
+- Facts are as true as their sources. The free football source only gives home matches.
+- An iPhone can't share a voice note straight into a website, so you choose the file or record it on the page.
+- It runs on one Sprite in Virginia, on Fly's Free plan.
 
 ## Credits
 
