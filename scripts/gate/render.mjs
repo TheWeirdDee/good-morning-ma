@@ -1,14 +1,16 @@
 // Gate check 3.11: can this machine paint one 4-second card fast enough?
-// Usage: node render.mjs <font.ttf> <out dir> [fps] [width]
+// Usage: node scripts/gate/render.mjs, into sheet/
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
+import { fileURLToPath } from "node:url";
 import { createCanvas, GlobalFonts } from "@napi-rs/canvas";
 
-const [font, out, fpsArg = "24", widthArg = "1080"] = process.argv.slice(2);
-const FPS = Number(fpsArg);
-const W = Number(widthArg);
+const font = fileURLToPath(new URL("../../assets/fonts/GreatVibes.ttf", import.meta.url));
+const out = "sheet";
+const FPS = 24;
+const W = 1080;
 const H = (W * 1350) / 1080;
 const FRAMES = FPS * 4;
 const TAU = Math.PI * 2;

@@ -10,6 +10,7 @@ node_modules/
 .next/
 .vercel/
 dist/
+sheet/
 target/
 
 # run-time data on the Sprite

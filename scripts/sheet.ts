@@ -1,11 +1,11 @@
-// Paint one still of every style and overlay: npx tsx scripts/sheet.ts <out dir>
+// Paint one still of every style and overlay: npx tsx scripts/sheet.ts, into sheet/
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { prepareCard } from "../card/draw.js";
 import { nodeSurface, registerFonts } from "../card/node.js";
 import { styleIds, type CardSpec } from "../card/spec.js";
 
-const out = process.argv[2] ?? "sheet";
+const out = "sheet";
 mkdirSync(out, { recursive: true });
 registerFonts(new URL("../assets/fonts/", import.meta.url));
 
