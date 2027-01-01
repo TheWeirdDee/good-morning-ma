@@ -7,8 +7,15 @@ All of this ran on the live Sprite at https://good-morning-ma-cavon.sprites.app.
 | Fired | How | Exit | Cards | Message to the phone |
 | --- | --- | --- | --- | --- |
 | 31 Dec 2026, 18:04:57 | By hand, through `fly sprites automations run` | 0 | 1 | Pushover 200 in 184 ms |
+| 1 Jan 2027, 05:00:10 | By itself, on schedule | 0 | 1 | Pushover 200 in 179 ms |
 
 The schedule is `0 6 * * *`, Africa/Lagos. Scheduled runs are listed on `/proof` as they happen.
+
+The run on 1 January woke the Sprite at 06:00 in Lagos and took 10 seconds. The weather took 157 ms, and the model's greeting took 3,348 ms and passed its checks. Nobody touched the Sprite.
+
+## A real card, sent
+
+The card from that run was a Happy New Year card in Butterfly Meadow, for Mummy in Lagos. The message arrived on Divine's phone, and Divine sent the card to her. She has agreed to the cards.
 
 Before the app existed, a test automation fired by itself at 16:36:01 and 16:37:01 on 31 December and exited 0 both times. The Sprite was suspended before and after the second one.
 
