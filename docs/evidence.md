@@ -13,11 +13,11 @@ The schedule is `0 6 * * *`, Africa/Lagos. Scheduled runs are listed on `/proof`
 
 The run on 1 January woke the Sprite at 06:00 in Lagos and took 10 seconds. The weather took 157 ms, and the model's greeting took 3,348 ms and passed its checks. Nobody touched the Sprite.
 
+Before the app existed, a test automation fired by itself at 16:36:01 and 16:37:01 on 31 December and exited 0 both times. The Sprite was suspended before and after the second one.
+
 ## A real card, sent
 
 The card from that run was a Happy New Year card in Butterfly Meadow, for Mummy in Lagos. The message arrived on Divine's phone, and Divine sent the card to her. She has agreed to the cards.
-
-Before the app existed, a test automation fired by itself at 16:36:01 and 16:37:01 on 31 December and exited 0 both times. The Sprite was suspended before and after the second one.
 
 ## The judge path, five times
 
