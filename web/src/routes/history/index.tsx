@@ -7,7 +7,7 @@ import { Gold, Panel, Pill, Trouble, Waiting } from "../../ui/parts.js";
 interface Kept { id: string; calledName: string; cards: CardView[] }
 
 function Month({ person }: { person: Kept }) {
-  const months = [...new Set(person.cards.map((card) => card.day.slice(0, 7)))].sort();
+  const months = [...new Set(person.cards.map((card) => card.day.slice(0, 7)))].sort((a, b) => a.localeCompare(b));
   const [at, setAt] = useState(months.length - 1);
   const month = months[at];
   if (!month) return <p className="big centre">{copy.history.empty}</p>;
