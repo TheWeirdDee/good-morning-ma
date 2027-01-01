@@ -69,11 +69,10 @@ export function CardStage({ id, token = null, mode, onRemake }: { id: string; to
     const next = await call<CardView>(`/api/cards/${id}/mark${query}`, { json: { status } });
     if (next.ok) { set(next.data); setAsking(false); } else setProblem(copy.home.errors.down);
   };
-  /** A finished share marks the card by itself. Otherwise only the sender knows, so ask. */
+  /** A finished share marks the card by itself, and sending it again moves the time. Otherwise only the sender knows, so ask. */
   const shared = (done: boolean) => {
-    if (card.status === "sent") return;
     if (done) void mark("sent");
-    else setAsking(true);
+    else if (card.status !== "sent") setAsking(true);
   };
   const shown = wanted ? { ...spec, style: wanted } : spec;
   const live: CardView = wanted ? { ...card, spec: shown, painted: null } : card;
